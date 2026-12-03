@@ -119,3 +119,4 @@
 2026-11-15 calculator-laadpaal
 2026-11-15 calculator-warmtepomp
 2026-11-15 energiecontract-vergelijken-2026
+2026-12-03 plug-in-batterij-laden
