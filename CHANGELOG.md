@@ -8,6 +8,9 @@ staan in de git-log en de Kennisbank (o.a. `Kennisbank/qa-audit.md`).*
 
 ---
 
+### 16 december 2026 — Smartstuff W1MC-review live
+Nieuwe pagina `smartstuff-w1mc-review.html`: W1MC (ESPHome) 16 dagen naast de HomeWizard P1 Meter op dezelfde meter. Zelfde kWh (dagtotalen tot 0,002 kWh gelijk), maar elke 1 s vs 5 s; 0 gaten, 1 herstart; P1-OUT levert geen voeding (SlimmeLezer Mini viel uit). 5 eigen HA-screenshots als WebP (MAC vervaagd, IP/BSSID weggelaten). Directe link naar smart-stuff.nl (geen affiliate). Sitemap, blog.html, links vanuit smarthome-p1-meter en slimmelezer-mini-review, Kennisbank bijgewerkt. Open: foto's dongle/verpakking (FOTO-comments), energiedashboard omzetten, sitemap opnieuw indienen + indexering aanvragen.
+
 ### 14 oktober 2026 — Eigen meetdata toegevoegd aan smarthome-p1-meter.html
 Remy stuurde 4 eigen screenshots/foto's uit zijn Home Assistant-setup aan: het typeplaatje van zijn HomeWizard P1 Meter (bevestigt **HWE-P1-RJ12**, geen RJ11), de entiteitenkaart (Energie import/export, Tarief, Vermogen), het "Netwerkverbinding configureren"-scherm voor het energiedashboard, en de maandgrafiek zelf (772,43 kWh import, 540,09 kWh export, netto 232,34 kWh). Toegevoegd op de drie relevante plekken in het artikel (stap 1 aansluiten, stap 4 sensoren, sectie Dashboard instellen) — dit was het laatste open punt uit de smarthome-cluster-strategie: de pagina was sterk op uitleg, zwak op eigen bewijs. `dateModified` → 2026-10-14, sitemap lastmod bijgewerkt, div-balans en JSON-LD gevalideerd, visueel gecontroleerd in Chrome. Gepusht naar GitHub.
 

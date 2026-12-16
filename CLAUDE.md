@@ -209,6 +209,7 @@ Independer, Eneco, Milieucentraal
 | Indevolt SolidFlex 3000 AC app-review deel 2 | `indevolt-solidflex-3000-app-review.html` | Live — gepubliceerd 26 augustus 2026 |
 | Sluipverbruik meten en oplossen | `sluipverbruik-meten-oplossen.html` | Live — gepubliceerd 2 september 2026 |
 | Misleidende thuisbatterij-verkoop herkennen | `misleidende-thuisbatterij-verkoop-herkennen.html` | Live — gepubliceerd 23 september 2026, bewust zonder affiliate-link |
+| Smartstuff W1MC review | `smartstuff-w1mc-review.html` | Live — gepubliceerd 16 december 2026, gratis ontvangen, geen affiliate, eigen meetdata naast HomeWizard |
 | Over ons | `over-ons.html` | Live |
 | Privacy | `privacy.html` | Live |
 | Vragen | `vragen.html` | Live |
