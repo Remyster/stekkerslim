@@ -28,7 +28,14 @@ const VREEMDE_MERKEN = ['dexter', 'energiedirect', 'vattenfall', 'eneco', 'budge
 // documentatie van Home Assistant is geen advertentie en mag die niet dragen.
 const AFFILIATE_DOMEINEN = [
   'awin1.com', 'lt45.net', 'jf79.net', 'tidd.ly', 'daisycon', 'tc.tradetracker',
-  'bol.com', 'amazon.nl', 'amzn.to', 'aliexpress'
+  'bol.com', 'amazon.nl', 'amzn.to', 'aliexpress',
+  // Daisycon-redirectors en partnerdomeinen uit de affiliate-tabel in CLAUDE.md.
+  // Ontbraken tot 16 december 2026: HomeWizard-links (45 stuks) werden daardoor
+  // als gewone bronlink gezien. Let op: partner.homewizard.com, niet homewizard.com,
+  // want www.homewizard.com is een gewone link zonder sponsored.
+  'partner.homewizard.com', 'glp8.net', 'ds1.nl', 'fr135.net', 'rkn3.net',
+  // Awin-landingslink die rechtstreeks op het merkdomein staat (Feenstra).
+  'utm_source=awin'
 ];
 
 function controles(t) {
