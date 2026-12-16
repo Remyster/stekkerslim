@@ -16,6 +16,19 @@ benaderen i.p.v. op fora/social te reageren.
 | 4 | SlimHuys.nl | hallo@slimhuys.nl | smarthome-p1-meter.html | Verstuurd, reactie afwachten |
 | 5 | Zuidwijk.com | configs@zuidwijk.com | smarthome-p1-meter.html | **Reactie 30 sept**: Marcel Zuidwijk reageerde positief en meldde een feitelijke fout in de DSMR-tabel (DSMR 4 levert wél stroom via P1, max 100mA — pagina zei ten onrechte "nee"). Gecorrigeerd op smarthome-p1-meter.html (tabel + troubleshooting + FAQ, dateModified + sitemap lastmod → 2026-09-30). **Geen link te verwachten** — Marcel linkt principieel niet naar sites waar ook zijn concurrentie wordt aangeboden. Biedt wel aan gratis een SlimmeLezer Mini (eigen open-source P1-dongle, ESP32C3, github.com/zuidwijk/SlimmeLezer) op te sturen om te testen, geen tegenprestatie gevraagd. Remy heeft geaccepteerd, adres verstuurd 30 sept, Mini onderweg. **Verzonden 7 okt**: order #32512, SlimmeLezer Mini, € 22,25 met 100% korting, PostNL T&T 3SMYPA615220130. Review-kans zodra hij binnen is (zelfde model als HomeWizard/Indevolt/Tapo), geen SEO-doel. |
 
+### Follow-up 16 dec 2026 — linkverzoek met de W1MC-review als nieuw aanbod
+| Site | Contact | Status |
+|------|---------|--------|
+| Smartstuff (Martijn) | info@smart-stuff.nl | Door Remy zelf gemaild 16 dec: review staat live. Reactie afwachten |
+| Indevolt (Jasmine) | partnership@indevolt.com, bestaande reviewthread | Verstuurd 16 dec: verzoek om link naar deel 1 + deel 2 vanaf productpagina/reviews/blog. Reactie afwachten |
+| homeassistanttips.nl | info@homeassistanttips.nl | Follow-up 16 dec in de thread van 28 sept, met W1MC-review + P1-gids. Reactie afwachten |
+| SlimHuys.nl (Robin) | hallo@slimhuys.nl | Follow-up 16 dec in de thread van 28 sept, met W1MC-review + P1-gids. Reactie afwachten |
+| Smarthomegids.nl | contactformulier | Niet opnieuw benaderd: alleen een formulier, browser hing deze sessie |
+
+⚠️ De drie mails van 16 dec gingen via de Gmail-connector en dus vanaf **remyegberts@gmail.com**, niet vanaf het alias: de connector kan geen afzender kiezen. Voor mail namens de site voortaan via Gmail in de browser (alias selecteren) of Remy laten versturen.
+
+Niet gedaan uit Remy's plan van 16 dec: energienerds.nl (grote concurrent, linkt niet), thuisbatterij.nl (al eerder benaderd), Marstek (reageert niet sinds okt). iotdomotica.nl, slimhuistech.nl en thuisbatterijgids.net eerst op bestaan en contactadres controleren.
+
 ## Productoutreach-ronde (6 okt 2026) — reviewsamples, geen linkverzoek
 Aparte ronde, ander doel: hardwarefabrikanten in het smarthome-cluster vragen om een
 reviewsample. Eerdere outreach zat volledig in de batterijhoek; dit is de eerste keer
