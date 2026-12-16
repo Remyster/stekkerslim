@@ -8,6 +8,9 @@ staan in de git-log en de Kennisbank (o.a. `Kennisbank/qa-audit.md`).*
 
 ---
 
+### 16 december 2026 — Drie prijs-/linkfixes uit de QA-audit
+**Bol-Marstek:** de Bol-knoppen voor de Marstek Venus E 3.0 incl. P1-meter (niet leverbaar sinds de audit van 8 dec) verwijderd op plug-in-batterij-laden, smarthome-producten, thuisbatterij-top5-2026 en thuisbatterij-zonder-zonnepanelen-2026; de Marstek.nl-knop blijft. Niet overgestapt op de Venus E 4.0: dat is nieuwe thuisbatterij-content (specs, prijzen), en daar zetten we volgens de contentstrategie niet meer op in. **Zendure:** affiliatelink op dezelfde 4 pagina's wees naar de 2400 AC; nu naar de 2400 AC+ (de link uit de affiliatetabel). Niet live getest: glp8.net en zendure.nl waren vanaf deze machine niet bereikbaar (429). **Energy+:** HomeWizard rekent €0,99/maand via de app óf €11,95/jaar via de website; de site noemde alleen de maandprijs. Jaarprijs aangevuld op 5 pagina's (homeassistant-energie-besparen ×2, homewizard-energy-display-review, kwartierprijzen-slimme-stekker, slimme-stekkers, wasmachine-dynamisch-tarief).
+
 ### 16 december 2026 — Smartstuff W1MC-review live
 Nieuwe pagina `smartstuff-w1mc-review.html`: W1MC (ESPHome) 16 dagen naast de HomeWizard P1 Meter op dezelfde meter. Zelfde kWh (dagtotalen tot 0,002 kWh gelijk), maar elke 1 s vs 5 s; 0 gaten, 1 herstart; P1-OUT levert geen voeding (SlimmeLezer Mini viel uit). 5 eigen HA-screenshots als WebP (MAC vervaagd, IP/BSSID weggelaten). Directe link naar smart-stuff.nl (geen affiliate). Sitemap, blog.html, links vanuit smarthome-p1-meter en slimmelezer-mini-review, Kennisbank bijgewerkt. Open: foto's dongle/verpakking (FOTO-comments), energiedashboard omzetten, sitemap opnieuw indienen + indexering aanvragen.
 

@@ -126,12 +126,12 @@ nulmeting is: 130 klikken over 16 maanden, waarvan 44 van `smarthome-p1-meter.ht
 ### Bekende product links
 | Product | Kanaal | Link | Prijs |
 |---------|--------|------|-------|
-| Marstek Venus E 3.0 | Bol.com (affiliate) | `partner.bol.com/click/...` (zie plug-in-batterij-laden.html) | €1.250 (gecheckt 14-10-2026, binnen site-range €1.200–€1.300) |
+| Marstek Venus E 3.0 | Bol.com (affiliate) | ❌ verwijderd 16-12-2026 — "incl. P1-meter" niet meer leverbaar op Bol, alle Bol-knoppen weg | — |
 | Marstek Venus E 3.0 | Marstek.nl (direct, geen affiliate) | `marstek.nl/product/marstek-venus-e-3-0-plug-charge-thuisbatterij-5-12-kwh-incl-p1-meter/` | €1.199 (gecheckt 14-10-2026, binnen site-range €1.150–€1.300) |
 | Zendure SolarFlow 2400 AC+ | Daisycon 20779 (goedgekeurd) | `glp8.net/c/?si=20779&li=1881195&wi=419188&ws=&dl=products%2Fzendure-solarflow-2400-ac-plus%3Fvariant%3D48055928717567` | €849 actie (adviesprijs €1.089) |
 | Indevolt SolidFlex 3000 AC | Awin 110350 (affiliate) | zie tabel hierboven — code STEKKERSLIM5 voor 5% korting | €789 actie (adviesprijs €1.099, was €849 — QA-audit 14-10-2026 range verbreed naar €789–€1.099) |
 
-⚠️ **Marstek Venus E 3.0 is NIET meer leverbaar via Amazon** (ASIN B0FN7SDXMR). Gebruik Bol.com (€1.389, affiliate) + Marstek.nl direct (€1.299, geen affiliate). Dit is doorgevoerd in plug-in-batterij-laden.html, thuisbatterij-top5-2026.html en thuisbatterij-plug-and-play-2026.html.
+⚠️ **Marstek Venus E 3.0 is NIET meer leverbaar via Amazon** (ASIN B0FN7SDXMR). En sinds 16-12-2026 ook niet meer via Bol.com (niet leverbaar). Alleen Marstek.nl direct (`rel="noopener"`, geen affiliate). Overstap naar de Venus E 4.0 bewust niet gedaan: valt onder "thuisbatterij-pagina's niet uitbreiden".
 
 ### Affiliate — PENDING
 - Pricewise Energie (Daisycon 18646) — **aangevraagd 6 okt 2026**, wacht op beoordeling door de adverteerder (duurt een paar dagen). De eerdere notitie "goedgekeurd juli 2026" klopte niet: de media Stekkerslim was nooit aangemeld bij deze campagne
@@ -261,7 +261,7 @@ wordt bij elke sessie in zijn geheel ingeladen.
 - **Foto's P1inmeter.jpg / appscreenshot.jpg / doosdisplay.jpg**: ALLEEN gebruiken in `homewizard-energy-display-review.html` en `homewizard-energy-display-deel2.html`. Nooit elders — dit zijn review-foto's van de samenwerking met Tamara Huber.
 - **Gele urgency-banner stijl**: gebruik `background:#FEF3C7;border-bottom:1px solid #F59E0B`. Geen `linear-gradient(135deg,#FFD23F,#FFB800)`.
 - **Amazon links**: amzn.to shortlinks zijn ACCEPTABEL — ze werken gewoon. Enige uitzondering: Marstek Venus E 3.0 staat niet meer op Amazon, dus nooit een Amazon/amzn.to link voor Marstek gebruiken.
-- **Marstek Venus E 3.0**: NIET meer op Amazon. Gebruik Bol.com affiliate (€1.389) + Marstek.nl direct (€1.299, `rel="noopener"` zonder sponsored). Doorgevoerd in plug-in-batterij-laden, thuisbatterij-top5, thuisbatterij-plug-and-play.
+- **Marstek Venus E 3.0**: NIET meer op Amazon en niet meer op Bol.com (16-12-2026). Alleen Marstek.nl direct (€1.299, `rel="noopener"` zonder sponsored).
 - **Calculator minimum tarief**: alle stroomtarief-sliders staan op min €0,08 (gefixt 8 juni 2026 — was 0,10–0,20, blokkeerde lage dynamische tarieven).
 - **Directe links (niet-affiliate)**: `rel="noopener"` alleen, geen `sponsored`. Geldt voor Marstek.nl, thuisbatterij.nl en andere niet-affiliate verkopers.
 
