@@ -8,6 +8,9 @@ staan in de git-log en de Kennisbank (o.a. `Kennisbank/qa-audit.md`).*
 
 ---
 
+### 18 december 2026 — Link naar gastbijdrage HomeAssistantTips
+`smarthome-p1-meter.html`: in het blok "HomeWizard of SlimmeLezer Mini?" een gewone redactionele link toegevoegd naar Remy's gastartikel op homeassistanttips.nl (drie P1-lezers vergeleken). Frank Mazzone vroeg om een link terug, en Remy gaf akkoord. Bewust één contextuele link en geen footer- of sitebrede link, omdat wederzijdse sitebrede links op linkruil lijken. W1MC heet daar nu ook Wifi Adapter. dateModified en lastmod 2026-12-18.
+
 ### 18 december 2026 — W1MC-review bijgewerkt na feedback van Smartstuff
 Martijn (Smartstuff) las de review en gaf zes punten; vijf zijn verwerkt in `smartstuff-w1mc-review.html`. **Naam:** het product heet Wifi Adapter, W1MC is het typenummer (title, h1, meta, schema, FAQ, blogkaart). **P1-uitgang:** niet langer "de valkuil" maar uitgelegd als bewuste keuze: oudere modellen gaven wel stroom door, de meter kan geen twee apparaten voeden (herstartlus), dus voeding komt nu extern, op de dongle of het tweede apparaat; data gaat gewoon door. Rood waarschuwingsblok werd een geel tip-blok. **DSMR-API:** open source, andere firmware flashen kan. **Zonder Home Assistant:** met DSMR-API geen app en geen abonnement, data blijft lokaal; eindoordeel en FAQ aangepast. **SSID-sensor:** Smartstuff ziet hem werken op ESPHome 2026.11.2, tekst zegt nu "bij mij". Niet in de tekst: de herstartlog (Martijn kijkt mee als Remy hem nog heeft). Ook de P1-uitgang-zin in `slimmelezer-mini-review.html` aangepast. dateModified + sitemap lastmod 2026-12-18 op beide pagina's.
 
