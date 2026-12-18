@@ -11,9 +11,9 @@
   </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Smartstuff W1MC 16 dagen getest naast de HomeWizard P1 Meter: zelfde kWh, maar elke seconde data. Installatie, stabiliteit en de P1-OUT-valkuil.">
+  <meta name="description" content="Smartstuff Wifi Adapter (W1MC) 16 dagen getest naast de HomeWizard P1 Meter: zelfde kWh, maar elke seconde data. Installatie, stabiliteit en de P1-uitgang.">
   <link rel="canonical" href="https://stekkerslim.nl/smartstuff-w1mc-review.html">
-  <title>W1MC P1-dongle getest in Home Assistant | StekkerSlim</title>
+  <title>Smartstuff W1MC Wifi Adapter in Home Assistant | StekkerSlim</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -131,8 +131,8 @@
 {
   "@context": "https://schema.org",
   "@type": "Article",
-  "headline": "Smartstuff W1MC review: P1-dongle met ESPHome getest in Home Assistant",
-  "description": "Smartstuff W1MC 16 dagen getest naast de HomeWizard P1 Meter: zelfde kWh, maar elke seconde data. Installatie, stabiliteit en de P1-OUT-valkuil.",
+  "headline": "Smartstuff Wifi Adapter (W1MC) review: P1-dongle getest in Home Assistant",
+  "description": "Smartstuff Wifi Adapter (W1MC) 16 dagen getest naast de HomeWizard P1 Meter: zelfde kWh, maar elke seconde data. Installatie, stabiliteit en de P1-uitgang.",
   "author": {
     "@type": "Person",
     "name": "Remy Egberts"
@@ -143,7 +143,7 @@
     "url": "https://stekkerslim.nl"
   },
   "datePublished": "2026-12-16",
-  "dateModified": "2026-12-16",
+  "dateModified": "2026-12-18",
   "url": "https://stekkerslim.nl/smartstuff-w1mc-review.html",
   "mainEntityOfPage": "https://stekkerslim.nl/smartstuff-w1mc-review.html",
   "image": "https://stekkerslim.nl/w1mc-vs-homewizard-7-dagen.webp"
@@ -169,7 +169,7 @@
     {
       "@type": "ListItem",
       "position": 3,
-      "name": "Smartstuff W1MC",
+      "name": "Smartstuff Wifi Adapter (W1MC)",
       "item": "https://stekkerslim.nl/smartstuff-w1mc-review.html"
     }
   ]
@@ -177,8 +177,8 @@
   </script>
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="StekkerSlim.nl" />
-  <meta property="og:title" content="W1MC P1-dongle getest in Home Assistant | StekkerSlim" />
-  <meta property="og:description" content="Smartstuff W1MC 16 dagen getest naast de HomeWizard P1 Meter: zelfde kWh, maar elke seconde data. Installatie, stabiliteit en de P1-OUT-valkuil." />
+  <meta property="og:title" content="Smartstuff W1MC Wifi Adapter in Home Assistant | StekkerSlim" />
+  <meta property="og:description" content="Smartstuff Wifi Adapter (W1MC) 16 dagen getest naast de HomeWizard P1 Meter: zelfde kWh, maar elke seconde data. Installatie, stabiliteit en de P1-uitgang." />
   <meta property="og:image" content="https://stekkerslim.nl/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -192,7 +192,7 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "Heeft de W1MC een losse voeding nodig?",
+      "name": "Heeft de Wifi Adapter een losse voeding nodig?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Op een DSMR 5-meter niet: die levert stroom via de P1-poort. Bij oudere meters (DSMR 2 tot 4) heb je een USB-C-voeding nodig. Smartstuff verkoopt die als optie."
@@ -203,23 +203,23 @@
       "name": "Kan ik een HomeWizard of SlimmeLezer op de P1-uitgang aansluiten?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Ja, de data komt erdoor. Maar de uitgang levert geen voeding, dus dat tweede apparaat heeft een eigen USB-voeding nodig. Zonder voeding viel mijn SlimmeLezer Mini direct uit."
+        "text": "Ja, de data komt gewoon door. Stroom zit er bewust niet op: een slimme meter levert te weinig voor twee apparaten. Geef dus het tweede apparaat een eigen USB-voeding, of de adapter zelf. Zonder voeding startte mijn SlimmeLezer Mini niet op."
       }
     },
     {
       "@type": "Question",
-      "name": "Meet de W1MC hetzelfde als de HomeWizard P1 Meter?",
+      "name": "Meet de Wifi Adapter hetzelfde als de HomeWizard P1 Meter?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Ja. Op dezelfde meter waren de dagtotalen over 16 dagen gelijk tot op 0,002 kWh, en gas was exact gelijk. Het verschil is dat de W1MC in Home Assistant elke seconde bijwerkt en de HomeWizard elke 5 seconden."
+        "text": "Ja. Op dezelfde meter waren de dagtotalen over 16 dagen gelijk tot op 0,002 kWh, en gas was exact gelijk. Het verschil is dat de Wifi Adapter in Home Assistant elke seconde bijwerkt en de HomeWizard elke 5 seconden."
       }
     },
     {
       "@type": "Question",
-      "name": "Werkt de W1MC zonder Home Assistant?",
+      "name": "Werkt de Wifi Adapter zonder Home Assistant?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Met de DSMR-API-firmware wel: die heeft een eigen lokaal dashboard en spreekt MQTT, Modbus TCP en een REST-API. Met de ESPHome-firmware heb je Home Assistant nodig."
+        "text": "Met de DSMR-API-firmware wel: die heeft een eigen lokaal webdashboard en spreekt MQTT, Modbus TCP en een REST-API. Je hebt dan geen app en geen abonnement nodig, en je data blijft in huis. Met de ESPHome-firmware heb je Home Assistant nodig."
       }
     }
   ]
@@ -302,10 +302,10 @@
 
 <div class="page-hero">
   <div class="page-hero-inner">
-    <div class="breadcrumb"><a href="/">Home</a> › <a href="blog.html">Blog</a> › Smartstuff W1MC</div>
+    <div class="breadcrumb"><a href="/">Home</a> › <a href="blog.html">Blog</a> › Smartstuff Wifi Adapter (W1MC)</div>
     <div class="article-tag">📡 Getest · 16 dagen</div>
-    <h1>Smartstuff W1MC review: P1-dongle met ESPHome getest in Home Assistant</h1>
-    <div class="article-meta">Gepubliceerd: 16 december 2026 · Leestijd: 7 minuten</div>
+    <h1>Smartstuff Wifi Adapter (W1MC) review: P1-dongle getest in Home Assistant</h1>
+    <div class="article-meta">Gepubliceerd: 16 december 2026 · Bijgewerkt: 18 december 2026 · Leestijd: 7 minuten</div>
   </div>
 </div>
 
@@ -314,9 +314,9 @@
   <div class="toc">
     <h4>📋 Inhoud van dit artikel</h4>
     <ol>
-      <li><a href="#wat-is-het">Wat is de W1MC?</a></li>
+      <li><a href="#wat-is-het">Wat is de Wifi Adapter (W1MC)?</a></li>
       <li><a href="#installatie">Installatie: een paar minuten</a></li>
-      <li><a href="#p1-out">De valkuil: P1-OUT levert geen voeding</a></li>
+      <li><a href="#p1-out">De P1-uitgang: data wel, voeding niet</a></li>
       <li><a href="#stabiliteit">16 dagen stabiliteit</a></li>
       <li><a href="#vergelijking">Naast de HomeWizard P1 Meter</a></li>
       <li><a href="#welke">W1MC, HomeWizard of SlimmeLezer Mini?</a></li>
@@ -325,19 +325,19 @@
     </ol>
   </div>
 
-  <p>De W1MC is de nieuwe wifi-P1-dongle van <a href="https://smart-stuff.nl/" target="_blank" rel="noopener" style="color:var(--groen);font-weight:600">Smartstuff</a>, een Nederlandse maker van P1-dongles, de opvolger van de P1 Dongle Pro+. Hij zit sinds 30 november in mijn meterkast, naast de HomeWizard P1 Meter die daar al langer hangt. Daardoor kon ik iets doen wat je in de meeste reviews niet ziet: twee P1-lezers 16 dagen lang op dezelfde meter laten meten en de cijfers in Home Assistant naast elkaar leggen.</p>
+  <p>De Wifi Adapter (typenummer W1MC, hierna kortweg W1MC) is de nieuwe wifi-P1-dongle van <a href="https://smart-stuff.nl/" target="_blank" rel="noopener" style="color:var(--groen);font-weight:600">Smartstuff</a>, een Nederlandse maker van P1-dongles, de opvolger van de P1 Dongle Pro+. Hij zit sinds 30 november in mijn meterkast, naast de HomeWizard P1 Meter die daar al langer hangt. Daardoor kon ik iets doen wat je in de meeste reviews niet ziet: twee P1-lezers 16 dagen lang op dezelfde meter laten meten en de cijfers in Home Assistant naast elkaar leggen.</p>
 
   <div class="highlight-box">
     <strong>Eerlijk vooraf:</strong> de W1MC heb ik gratis ontvangen van Smartstuff. Er is geen betaalde samenwerking, Smartstuff heeft dit artikel niet vooraf gezien en er staat geen affiliate-link in. Alle cijfers hieronder komen uit mijn eigen Home Assistant (meetperiode 30 november tot en met 16 december 2026).
   </div>
 
-  <h2 id="wat-is-het">Wat is de W1MC?</h2>
-  <p>Een kleine dongle die je met een RJ12-kabel in de P1-poort van je slimme meter steekt. Hij leest de meterdata uit en stuurt die via wifi naar je netwerk. Bij het bestellen kies je de firmware: <strong>ESPHome</strong> (voor Home Assistant) of <strong>DSMR-API</strong> (met een eigen lokaal dashboard, MQTT, Modbus TCP en een REST-API). Ik test de ESPHome-versie.</p>
+  <h2 id="wat-is-het">Wat is de Wifi Adapter (W1MC)?</h2>
+  <p>Een kleine dongle die je met een RJ12-kabel in de P1-poort van je slimme meter steekt. Hij leest de meterdata uit en stuurt die via wifi naar je netwerk. Bij het bestellen kies je de firmware: <strong>ESPHome</strong> (voor Home Assistant) of <strong>DSMR-API</strong> (met een eigen lokaal dashboard, MQTT, Modbus TCP en een REST-API). DSMR-API is open source, en de dongle is niet dichtgetimmerd: je kunt er ook andere of eigen firmware op zetten. Ik test de ESPHome-versie.</p>
   <table class="comparison-table">
     <tr><th>Onderdeel</th><th>Specificatie</th></tr>
-    <tr><td>Firmware</td><td>ESPHome of DSMR-API (kies je bij bestelling)</td></tr>
+    <tr><td>Firmware</td><td>ESPHome of DSMR-API (kies je bij bestelling), beide open source; andere firmware flashen kan</td></tr>
     <tr><td>Netwerk</td><td>2,4 GHz wifi (voor ethernet heeft Smartstuff een apart model)</td></tr>
-    <tr><td>Aansluiting</td><td>RJ12 naar de P1-poort, plus een P1-uitgang (OUT) voor een tweede apparaat</td></tr>
+    <tr><td>Aansluiting</td><td>RJ12 naar de P1-poort, plus een P1-uitgang (OUT) die de data doorgeeft aan een tweede apparaat</td></tr>
     <tr><td>Voeding</td><td>Via de P1-poort bij DSMR 5-meters, USB-C bij oudere meters</td></tr>
     <tr><td>Uitbreiding</td><td>Optionele waterlezer, RS485 (alleen DSMR-API)</td></tr>
     <tr><td>Prijs</td><td>€29,95 tot €34,45 in de webshop van Smartstuff, afhankelijk van de opties</td></tr>
@@ -379,13 +379,13 @@
     <strong>Tip: geef de dongle een vast IP-adres.</strong> Mijn router gaf de W1MC het adres dat eerder van een Tapo-stekker was. De Tapo-integratie probeerde daarna de dongle te bereiken. Een vaste IP-reservering in je router voorkomt dat soort verwarring.
   </div>
 
-  <p>Wel een paar sensoren die je kunt negeren: water, Belgisch gas en de piekvraag-sensoren blijven op "Onbekend" (die laatste zijn alleen voor Belgische meters met capaciteitstarief). En de sensor <em>Wi-Fi SSID</em> meldt "Geen netwerk beschikbaar" terwijl de dongle gewoon verbonden is. Cosmetisch, maar verwarrend als je het niet weet.</p>
+  <p>Wel een paar sensoren die je kunt negeren: water, Belgisch gas en de piekvraag-sensoren blijven op "Onbekend" (die laatste zijn alleen voor Belgische meters met capaciteitstarief). Bij mij meldde de sensor <em>Wi-Fi SSID</em> "Geen netwerk beschikbaar" terwijl de dongle gewoon verbonden was. Smartstuff heeft dat nagelopen en ziet de SSID op ESPHome 2026.11.2 wel gewoon verschijnen, dus het lijkt iets in mijn situatie en niet in de dongle. Cosmetisch hoe dan ook: het verbinden zelf werkte steeds.</p>
 
-  <h2 id="p1-out">De valkuil: P1-OUT levert geen voeding</h2>
-  <p>De W1MC heeft een P1-uitgang, zodat een tweede apparaat dezelfde meter kan uitlezen. Dat is handig: je hebt geen losse splitter nodig. Ik hing er mijn SlimmeLezer Mini aan, en die viel meteen uit.</p>
-  <p>De reden: de uitgang geeft de data door, maar geen voeding. Smartstuff schrijft dat ook in de handleiding: sluit je iets aan op de P1-uitgang, geef dat apparaat dan een eigen voeding. Alleen lees je dat meestal pas als het misgaat. Toen ik de SlimmeLezer Mini via USB voedde, werkte hij wel.</p>
-  <div class="danger-box">
-    <strong>Gebruik je de P1-uitgang?</strong> Reken op een USB-voeding voor het tweede apparaat. Een HomeWizard P1 Meter, SlimmeLezer of thuisbatterij-meter die normaal op de P1-stroom draait, krijgt die via de OUT-poort niet.
+  <h2 id="p1-out">De P1-uitgang: data wel, voeding niet</h2>
+  <p>De W1MC heeft een P1-uitgang, zodat een tweede apparaat dezelfde meter kan uitlezen. Dat is handig: je hebt geen losse splitter nodig. Ik hing er mijn SlimmeLezer Mini aan zonder eigen voeding, en die startte niet op.</p>
+  <p>Dat is een bewuste keuze van Smartstuff. De eerste modellen gaven wél stroom door op de uitgang, maar een slimme meter levert te weinig voor twee apparaten. Gebruikers die er een tweede lezer aan hingen, kregen beide apparaten in een herstartlus. Daarom is de voeding van de uitgang bij de huidige modellen gekoppeld aan een externe bron. De data komt gewoon netjes door, en jij kiest waar de voeding komt: op de dongle of op het tweede apparaat. Dat staat ook in de handleiding. Toen ik de SlimmeLezer Mini via USB voedde, werkte hij direct.</p>
+  <div class="warning-box">
+    <strong>Gebruik je de P1-uitgang?</strong> Reken op een USB-voeding, voor het tweede apparaat of voor de dongle. Een HomeWizard P1 Meter, SlimmeLezer of thuisbatterij-meter die normaal op de P1-stroom draait, krijgt die via de OUT-poort niet. Zo voorkom je dat twee apparaten samen te veel van de meter vragen.
   </div>
 
   <h2 id="stabiliteit">16 dagen stabiliteit</h2>
@@ -398,7 +398,7 @@
     <tr><td>Wifi in de meterkast</td><td>Gemiddeld −65 dBm, beste −51, slechtste −87 dBm</td></tr>
     <tr><td>Updatesnelheid</td><td class="good">Elke 1,0 seconde</td></tr>
   </table>
-  <p>Waarom hij op 9 december herstartte, weet ik niet. Opvallend is wel dat het wifi-signaal rond die dag het zwakst was (dips tot −87 dBm). Ook bij die dips verloor ik geen data. Sinds de herstart draait hij weer ononderbroken.</p>
+  <p>Waarom hij op 9 december herstartte, weet ik niet. Opvallend is wel dat het wifi-signaal rond die dag het zwakst was (dips tot −87 dBm). Ook bij die dips verloor ik geen data. Sinds de herstart draait hij weer ononderbroken. Smartstuff geeft aan dat een herstart niet zomaar hoort te gebeuren en kijkt mee; komt daar een oorzaak uit, dan vul ik het hier aan.</p>
 
   <img src="/w1mc-wifi-signaal.webp" alt="Grafiek van het wifi-signaal van de W1MC over 16 dagen, meestal tussen -60 en -70 dBm met een dip rond 9 december" style="width:100%;height:auto;border-radius:12px;margin:16px auto;display:block;" loading="lazy">
   <p style="font-size:0.82rem;color:var(--grijs);text-align:center;margin-top:-8px">Wifi-signaal in de meterkast, 30 november tot 16 december.</p>
@@ -424,40 +424,40 @@
   <table class="comparison-table">
     <tr><th></th><th>Smartstuff W1MC</th><th>HomeWizard P1 Meter</th><th>SlimmeLezer Mini</th></tr>
     <tr><td>Prijs</td><td>€29,95–€34,45</td><td>€24,95</td><td>€22,25 excl. btw (± €26,90 incl.)</td></tr>
-    <tr><td>Firmware</td><td>ESPHome of DSMR-API</td><td>Eigen firmware, open lokale API</td><td>ESPHome</td></tr>
-    <tr><td>Eigen app</td><td>Nee (DSMR-API heeft een lokaal webdashboard)</td><td>Ja</td><td>Nee</td></tr>
+    <tr><td>Firmware</td><td>ESPHome of DSMR-API (open source)</td><td>Eigen firmware, open lokale API</td><td>ESPHome</td></tr>
+    <tr><td>Eigen app</td><td>Niet nodig: DSMR-API heeft een lokaal webdashboard, zonder abonnement</td><td>Ja</td><td>Nee</td></tr>
     <tr><td>Update in Home Assistant</td><td>Elke seconde (gemeten)</td><td>Elke 5 seconden (gemeten)</td><td>Niet gemeten</td></tr>
-    <tr><td>P1-uitgang voor tweede apparaat</td><td>Ja, zonder voeding</td><td>Nee (losse splitter nodig)</td><td>Nee</td></tr>
-    <tr><td>Past bij</td><td>Home Assistant-gebruikers die snelle data of een tweede P1-apparaat willen</td><td>Wie ook de app of het HomeWizard-ecosysteem wil</td><td>Wie puur Home Assistant gebruikt en zo goedkoop mogelijk wil</td></tr>
+    <tr><td>P1-uitgang voor tweede apparaat</td><td>Ja, data door; tweede apparaat (of de dongle) eigen voeding</td><td>Nee (losse splitter nodig)</td><td>Nee</td></tr>
+    <tr><td>Past bij</td><td>Home Assistant-gebruikers die snelle data willen, of wie zonder app en cloud lokaal wil meten (DSMR-API)</td><td>Wie ook de app of het HomeWizard-ecosysteem wil</td><td>Wie puur Home Assistant gebruikt en zo goedkoop mogelijk wil</td></tr>
   </table>
-  <p>De SlimmeLezer Mini kon ik in deze periode niet meten: hij hing aan de P1-uitgang van de W1MC en viel daardoor juist uit. Mijn eerste indruk van de Mini staat in het <a href="slimmelezer-mini-review.html" style="color:var(--groen);font-weight:600">eerste verslag</a>.</p>
+  <p>De SlimmeLezer Mini kon ik in deze periode niet meten: hij hing zonder eigen voeding aan de P1-uitgang van de W1MC. Mijn eerste indruk van de Mini staat in het <a href="slimmelezer-mini-review.html" style="color:var(--groen);font-weight:600">eerste verslag</a>.</p>
 
   <h2 id="oordeel">Mijn oordeel</h2>
   <p>De W1MC was de makkelijkste installatie van de drie P1-lezers die ik heb gebruikt. Home Assistant vond hem zelf, en binnen een paar minuten liepen er 40 sensoren. Hij meet precies hetzelfde als de HomeWizard, maar werkt vijf keer zo vaak bij. In 16 dagen had ik geen gaten in de data, één herstart en een paar herverbindingen van een seconde.</p>
-  <p>Het minpunt is de P1-uitgang: handig, maar zonder voeding. Wie daar een tweede lezer aan hangt zonder eigen USB-voeding, ziet die uitvallen. En je hebt echt Home Assistant (of een ander systeem) nodig: met de ESPHome-firmware is er geen app.</p>
+  <p>Let wel op bij de P1-uitgang: de data komt door, maar een tweede lezer (of de dongle zelf, als je dat zo kiest) heeft een eigen USB-voeding nodig. Dat is bewust zo, omdat de meter geen twee apparaten kan voeden. En kies de firmware die bij je past: ESPHome als je Home Assistant draait, DSMR-API als je zonder Home Assistant wilt meten. Die laatste heeft een eigen lokaal dashboard, zonder app en zonder abonnement.</p>
   <div class="highlight-box">
-    <strong>Kort:</strong> draai je Home Assistant en wil je de snelste, volledig lokale P1-data, dan is de W1MC een sterke keuze. Wil je een app of werk je zonder Home Assistant, kies dan de <a href="smarthome-p1-meter.html" style="color:var(--groen);font-weight:600">HomeWizard P1 Meter</a>.
+    <strong>Kort:</strong> draai je Home Assistant en wil je de snelste, volledig lokale P1-data, dan is de Wifi Adapter een sterke keuze. Zonder Home Assistant kan hij ook, met DSMR-API en het lokale dashboard. Wil je juist een app op je telefoon en het HomeWizard-ecosysteem, kies dan de <a href="smarthome-p1-meter.html" style="color:var(--groen);font-weight:600">HomeWizard P1 Meter</a>.
   </div>
-  <p style="text-align:center;margin:24px 0"><a href="https://smart-stuff.nl/products/w1mc/" target="_blank" rel="noopener" class="btn-primary">Bekijk de W1MC bij Smartstuff →</a></p>
+  <p style="text-align:center;margin:24px 0"><a href="https://smart-stuff.nl/products/w1mc/" target="_blank" rel="noopener" class="btn-primary">Bekijk de Wifi Adapter bij Smartstuff →</a></p>
   <p>Wat nog ontbreekt: ik heb de W1MC nog niet als netverbinding in mijn energiedashboard gezet, daar staat nog de HomeWizard. Omzetten heeft gevolgen voor de energiegeschiedenis, dus dat doe ik bewust later. Ik vul dit artikel aan als hij langer draait.</p>
 
   <h2 id="faq">Veelgestelde vragen</h2>
   <div style="margin:24px 0;display:flex;flex-direction:column;gap:0">
     <details style="border:1px solid var(--grijs-licht);border-radius:12px 12px 0 0;padding:16px 20px;border-bottom:none">
-      <summary style="font-family:'Outfit',sans-serif;font-weight:700;font-size:0.95rem;cursor:pointer;list-style:none">Heeft de W1MC een losse voeding nodig?</summary>
+      <summary style="font-family:'Outfit',sans-serif;font-weight:700;font-size:0.95rem;cursor:pointer;list-style:none">Heeft de Wifi Adapter een losse voeding nodig?</summary>
       <p style="margin-top:12px;font-size:0.88rem;color:#374151;line-height:1.7">Op een DSMR 5-meter niet: die levert stroom via de P1-poort. Bij oudere meters (DSMR 2 tot 4) heb je een USB-C-voeding nodig. Smartstuff verkoopt die als optie.</p>
     </details>
     <details style="border:1px solid var(--grijs-licht);padding:16px 20px;border-bottom:none">
       <summary style="font-family:'Outfit',sans-serif;font-weight:700;font-size:0.95rem;cursor:pointer;list-style:none">Kan ik een HomeWizard of SlimmeLezer op de P1-uitgang aansluiten?</summary>
-      <p style="margin-top:12px;font-size:0.88rem;color:#374151;line-height:1.7">Ja, de data komt erdoor. Maar de uitgang levert geen voeding, dus dat tweede apparaat heeft een eigen USB-voeding nodig. Zonder voeding viel mijn SlimmeLezer Mini direct uit.</p>
+      <p style="margin-top:12px;font-size:0.88rem;color:#374151;line-height:1.7">Ja, de data komt gewoon door. Stroom zit er bewust niet op: een slimme meter levert te weinig voor twee apparaten. Geef dus het tweede apparaat een eigen USB-voeding, of de adapter zelf. Zonder voeding startte mijn SlimmeLezer Mini niet op.</p>
     </details>
     <details style="border:1px solid var(--grijs-licht);padding:16px 20px;border-bottom:none">
-      <summary style="font-family:'Outfit',sans-serif;font-weight:700;font-size:0.95rem;cursor:pointer;list-style:none">Meet de W1MC hetzelfde als de HomeWizard P1 Meter?</summary>
-      <p style="margin-top:12px;font-size:0.88rem;color:#374151;line-height:1.7">Ja. Op dezelfde meter waren de dagtotalen over 16 dagen gelijk tot op 0,002 kWh, en gas was exact gelijk. Het verschil is dat de W1MC in Home Assistant elke seconde bijwerkt en de HomeWizard elke 5 seconden.</p>
+      <summary style="font-family:'Outfit',sans-serif;font-weight:700;font-size:0.95rem;cursor:pointer;list-style:none">Meet de Wifi Adapter hetzelfde als de HomeWizard P1 Meter?</summary>
+      <p style="margin-top:12px;font-size:0.88rem;color:#374151;line-height:1.7">Ja. Op dezelfde meter waren de dagtotalen over 16 dagen gelijk tot op 0,002 kWh, en gas was exact gelijk. Het verschil is dat de Wifi Adapter in Home Assistant elke seconde bijwerkt en de HomeWizard elke 5 seconden.</p>
     </details>
     <details style="border:1px solid var(--grijs-licht);border-radius:0 0 12px 12px;padding:16px 20px">
-      <summary style="font-family:'Outfit',sans-serif;font-weight:700;font-size:0.95rem;cursor:pointer;list-style:none">Werkt de W1MC zonder Home Assistant?</summary>
-      <p style="margin-top:12px;font-size:0.88rem;color:#374151;line-height:1.7">Met de DSMR-API-firmware wel: die heeft een eigen lokaal dashboard en spreekt MQTT, Modbus TCP en een REST-API. Met de ESPHome-firmware heb je Home Assistant nodig.</p>
+      <summary style="font-family:'Outfit',sans-serif;font-weight:700;font-size:0.95rem;cursor:pointer;list-style:none">Werkt de Wifi Adapter zonder Home Assistant?</summary>
+      <p style="margin-top:12px;font-size:0.88rem;color:#374151;line-height:1.7">Met de DSMR-API-firmware wel: die heeft een eigen lokaal webdashboard en spreekt MQTT, Modbus TCP en een REST-API. Je hebt dan geen app en geen abonnement nodig, en je data blijft in huis. Met de ESPHome-firmware heb je Home Assistant nodig.</p>
     </details>
   </div>
 
@@ -469,7 +469,7 @@
   </ul>
 
   <div class="disclaimer-box">
-    <strong>Disclaimer:</strong> Gratis ontvangen van Smartstuff, geen betaalde samenwerking en geen affiliate-link. Meetdata uit mijn eigen Home Assistant, 30 november t/m 16 december 2026. Prijzen gecontroleerd op 16 december 2026 en kunnen veranderen.
+    <strong>Disclaimer:</strong> Gratis ontvangen van Smartstuff, geen betaalde samenwerking en geen affiliate-link. Meetdata uit mijn eigen Home Assistant, 30 november t/m 16 december 2026. Prijzen gecontroleerd op 16 december 2026 en kunnen veranderen. Bijgewerkt op 18 december 2026 na feedback van Smartstuff: productnaam, de P1-uitgang, DSMR-API en de SSID-sensor.
   </div>
 
 </div>
@@ -499,7 +499,7 @@
   </div>
 </footer>
 <script>
-var _SP=[{"url": "calculator-zonnepanelen.html", "title": "Zonnepanelen calculator", "desc": "Bereken terugverdientijd en opbrengst zonnepanelen", "tags": "zonnepanelen berekenen terugverdientijd opbrengst panelen"}, {"url": "calculator-thuisbatterij.html", "title": "Thuisbatterij calculator", "desc": "Is een thuisbatterij rendabel voor jou?", "tags": "thuisbatterij batterij berekenen rendabel terugverdientijd"}, {"url": "calculator-energiekosten.html", "title": "Energiekosten calculator", "desc": "Bereken jouw jaarlijkse energierekening", "tags": "energiekosten rekening stroom gas berekenen"}, {"url": "calculator-laadpaal.html", "title": "Laadpaal calculator", "desc": "Wat kost thuis laden van je EV?", "tags": "laadpaal laden elektrisch rijden EV auto stroom"}, {"url": "calculator-warmtepomp.html", "title": "Warmtepomp calculator", "desc": "Gas vs warmtepomp vergelijken", "tags": "warmtepomp gas ketel besparen vergelijken"}, {"url": "energiebespaar-calculator.html", "title": "Energiebespaar calculator", "desc": "Wat kun je besparen met slimme apparaten?", "tags": "energiebespaar besparen slimme stekker thermostaat P1 meter Home Assistant"}, {"url": "thuisbatterij-top5-2026.html", "title": "Beste thuisbatterij 2026 — top 5", "desc": "HomeWizard, Zendure, Marstek vergeleken", "tags": "thuisbatterij plug-in HomeWizard Zendure Marstek Indevolt batterij vergelijken"}, {"url": "loont-plug-in-thuisbatterij-2026.html", "title": "Loont een plug-in thuisbatterij in 2026?", "desc": "Complete beslisgids: rekensom, modellen, wanneer niet kopen", "tags": "thuisbatterij plug-in loont rendabel plug-and-play beslisvolgorde saldering 2027"}, {"url": "wanneer-thuisbatterij-niet-slim.html", "title": "Wanneer is een thuisbatterij niet slim?", "desc": "Eerlijk advies over wanneer je geen batterij moet kopen", "tags": "thuisbatterij nadelen niet slim advies"}, {"url": "saldering-2027.html", "title": "Saldering stopt 2027", "desc": "Wat verandert er voor je zonnepanelen na 2027?", "tags": "saldering 2027 stoppen zonnepanelen terugleverkosten wijziging wet"}, {"url": "terugleverkosten.html", "title": "Terugleverkosten", "desc": "Wat zijn terugleverkosten en wie rekent ze?", "tags": "terugleverkosten saldering terugleveren zonnepanelen kosten leverancier"}, {"url": "terugverdientijd-zonnepanelen-2026.html", "title": "Terugverdientijd zonnepanelen 2026", "desc": "Wanneer verdienen panelen zichzelf terug?", "tags": "zonnepanelen terugverdientijd 2026 berekenen rendabel"}, {"url": "dynamisch-contract.html", "title": "Dynamisch energiecontract", "desc": "Voordelen en nadelen dynamisch contract", "tags": "dynamisch contract energie tarief variabel uurprijs Frank Tibber"}, {"url": "dynamisch-contract-zonnepanelen-thuisbatterij.html", "title": "Dynamisch contract + zonnepanelen + batterij", "desc": "Loont de combinatie?", "tags": "dynamisch contract zonnepanelen thuisbatterij combinatie"}, {"url": "energiecontract-vergelijken-2026.html", "title": "Energiecontract vergelijken 2026", "desc": "Beste energieleverancier vinden", "tags": "energiecontract vergelijken leverancier stroom gas 2026"}, {"url": "smarthome-p1-meter.html", "title": "P1 meter + Home Assistant", "desc": "P1 meter koppelen aan Home Assistant", "tags": "P1 meter Home Assistant slimme meter koppelen energie meten"}, {"url": "homeassistant-energie-besparen.html", "title": "Home Assistant energie besparen", "desc": "Automatiseer je energieverbruik", "tags": "Home Assistant energie besparen automatisering YAML integratie"}, {"url": "smarthome-producten.html", "title": "Smarthome producten", "desc": "Alle slimme energie-apparaten", "tags": "smarthome producten slimme stekker thermostaat P1 meter Zigbee WiFi Matter"}, {"url": "smarthome-uitleg.html", "title": "Smarthome uitleg", "desc": "Wat is een smarthome en hoe begin je?", "tags": "smarthome uitleg beginnen hub Zigbee WiFi Matter protocol"}, {"url": "slimme-stekkers.html", "title": "Slimme stekkers uitgelegd", "desc": "Hoe werken slimme stekkers?", "tags": "slimme stekker Zigbee WiFi Matter energiemeting schakelaar"}, {"url": "beste-slimme-stekker-2026.html", "title": "Beste slimme stekker 2026", "desc": "Top 5 slimme stekkers vergeleken", "tags": "slimme stekker 2026 beste vergelijken Sonoff Tapo HomeWizard Zigbee Matter"}, {"url": "smart-lampen.html", "title": "Slimme lampen", "desc": "Beste slimme lampen en bollen", "tags": "slimme lamp LED Zigbee WiFi Matter Philips Hue WiZ Tapo"}, {"url": "slimme-thermostaat-installeren.html", "title": "Slimme thermostaat installeren", "desc": "Tado, Nest en andere thermostaten", "tags": "thermostaat slimme thermostaat Tado Nest installeren OpenTherm radiatorknop TRV"}, {"url": "homewizard-energy-display-review.html", "title": "HomeWizard Energy Display review", "desc": "Eerlijk getest: unboxing en installatie", "tags": "HomeWizard Energy Display review test unboxing P1 meter display"}, {"url": "homewizard-energy-display-deel2.html", "title": "HomeWizard Energy Display eindoordeel", "desc": "Na 2 weken eerlijk eindoordeel", "tags": "HomeWizard Energy Display eindoordeel review Home Assistant koppeling"}, {"url": "plug-in-batterij-laden.html", "title": "Plug-in batterij slim laden", "desc": "Wanneer en hoe laad je een thuisbatterij?", "tags": "thuisbatterij laden zonnepanelen slim opladen strategie"}, {"url": "sluipverbruik-meten-oplossen.html", "title": "Sluipverbruik meten en oplossen", "desc": "Stappenplan met P1-meter en energiemeter", "tags": "sluipverbruik meten P1 meter energiemeter standby nachtverbruik"}, {"url": "blog.html", "title": "Blog — alle artikelen", "desc": "Alle artikelen van StekkerSlim", "tags": "blog artikelen energie smarthome"}, {"url": "vragen.html", "title": "Stel een vraag", "desc": "Stuur je energievraag in", "tags": "vraag contact hulp advies"}, {"url": "over-ons.html", "title": "Over StekkerSlim", "desc": "Wie is StekkerSlim?", "tags": "over ons Remy StekkerSlim"}, {"url": "thuisbatterij-simuleren-home-assistant.html", "title": "Thuisbatterij simuleren in Home Assistant", "desc": "Test met battery_sim op je eigen P1-data", "tags": "Home Assistant thuisbatterij simuleren battery_sim HACS P1 data testen gratis"}, {"url": "tapo-p115-p410m-review.html", "title": "Tapo P115 vs P410M review", "desc": "Twee slimme stekkers van Tapo getest", "tags": "Tapo P115 P410M slimme stekker review test energiemeting"}, {"url": "tapo-p115-p410m-eindoordeel.html", "title": "Tapo P115 vs P410M eindoordeel", "desc": "Welke Tapo-stekker moet je kopen?", "tags": "Tapo P115 P410M eindoordeel vergelijking slimme stekker kopen"}, {"url": "zigbee2mqtt-apparaten-offline.html", "title": "Zigbee2MQTT apparaten offline", "desc": "Zigbee2MQTT offline? Controleer eerst MQTT", "tags": "Zigbee2MQTT offline MQTT broker Home Assistant storing apparaten unavailable"}, {"url": "smartstuff-w1mc-review.html", "title": "Smartstuff W1MC review", "desc": "P1-dongle met ESPHome 16 dagen getest", "tags": "W1MC Smartstuff P1 dongle ESPHome Home Assistant review test HomeWizard SlimmeLezer"}];
+var _SP=[{"url": "calculator-zonnepanelen.html", "title": "Zonnepanelen calculator", "desc": "Bereken terugverdientijd en opbrengst zonnepanelen", "tags": "zonnepanelen berekenen terugverdientijd opbrengst panelen"}, {"url": "calculator-thuisbatterij.html", "title": "Thuisbatterij calculator", "desc": "Is een thuisbatterij rendabel voor jou?", "tags": "thuisbatterij batterij berekenen rendabel terugverdientijd"}, {"url": "calculator-energiekosten.html", "title": "Energiekosten calculator", "desc": "Bereken jouw jaarlijkse energierekening", "tags": "energiekosten rekening stroom gas berekenen"}, {"url": "calculator-laadpaal.html", "title": "Laadpaal calculator", "desc": "Wat kost thuis laden van je EV?", "tags": "laadpaal laden elektrisch rijden EV auto stroom"}, {"url": "calculator-warmtepomp.html", "title": "Warmtepomp calculator", "desc": "Gas vs warmtepomp vergelijken", "tags": "warmtepomp gas ketel besparen vergelijken"}, {"url": "energiebespaar-calculator.html", "title": "Energiebespaar calculator", "desc": "Wat kun je besparen met slimme apparaten?", "tags": "energiebespaar besparen slimme stekker thermostaat P1 meter Home Assistant"}, {"url": "thuisbatterij-top5-2026.html", "title": "Beste thuisbatterij 2026 — top 5", "desc": "HomeWizard, Zendure, Marstek vergeleken", "tags": "thuisbatterij plug-in HomeWizard Zendure Marstek Indevolt batterij vergelijken"}, {"url": "loont-plug-in-thuisbatterij-2026.html", "title": "Loont een plug-in thuisbatterij in 2026?", "desc": "Complete beslisgids: rekensom, modellen, wanneer niet kopen", "tags": "thuisbatterij plug-in loont rendabel plug-and-play beslisvolgorde saldering 2027"}, {"url": "wanneer-thuisbatterij-niet-slim.html", "title": "Wanneer is een thuisbatterij niet slim?", "desc": "Eerlijk advies over wanneer je geen batterij moet kopen", "tags": "thuisbatterij nadelen niet slim advies"}, {"url": "saldering-2027.html", "title": "Saldering stopt 2027", "desc": "Wat verandert er voor je zonnepanelen na 2027?", "tags": "saldering 2027 stoppen zonnepanelen terugleverkosten wijziging wet"}, {"url": "terugleverkosten.html", "title": "Terugleverkosten", "desc": "Wat zijn terugleverkosten en wie rekent ze?", "tags": "terugleverkosten saldering terugleveren zonnepanelen kosten leverancier"}, {"url": "terugverdientijd-zonnepanelen-2026.html", "title": "Terugverdientijd zonnepanelen 2026", "desc": "Wanneer verdienen panelen zichzelf terug?", "tags": "zonnepanelen terugverdientijd 2026 berekenen rendabel"}, {"url": "dynamisch-contract.html", "title": "Dynamisch energiecontract", "desc": "Voordelen en nadelen dynamisch contract", "tags": "dynamisch contract energie tarief variabel uurprijs Frank Tibber"}, {"url": "dynamisch-contract-zonnepanelen-thuisbatterij.html", "title": "Dynamisch contract + zonnepanelen + batterij", "desc": "Loont de combinatie?", "tags": "dynamisch contract zonnepanelen thuisbatterij combinatie"}, {"url": "energiecontract-vergelijken-2026.html", "title": "Energiecontract vergelijken 2026", "desc": "Beste energieleverancier vinden", "tags": "energiecontract vergelijken leverancier stroom gas 2026"}, {"url": "smarthome-p1-meter.html", "title": "P1 meter + Home Assistant", "desc": "P1 meter koppelen aan Home Assistant", "tags": "P1 meter Home Assistant slimme meter koppelen energie meten"}, {"url": "homeassistant-energie-besparen.html", "title": "Home Assistant energie besparen", "desc": "Automatiseer je energieverbruik", "tags": "Home Assistant energie besparen automatisering YAML integratie"}, {"url": "smarthome-producten.html", "title": "Smarthome producten", "desc": "Alle slimme energie-apparaten", "tags": "smarthome producten slimme stekker thermostaat P1 meter Zigbee WiFi Matter"}, {"url": "smarthome-uitleg.html", "title": "Smarthome uitleg", "desc": "Wat is een smarthome en hoe begin je?", "tags": "smarthome uitleg beginnen hub Zigbee WiFi Matter protocol"}, {"url": "slimme-stekkers.html", "title": "Slimme stekkers uitgelegd", "desc": "Hoe werken slimme stekkers?", "tags": "slimme stekker Zigbee WiFi Matter energiemeting schakelaar"}, {"url": "beste-slimme-stekker-2026.html", "title": "Beste slimme stekker 2026", "desc": "Top 5 slimme stekkers vergeleken", "tags": "slimme stekker 2026 beste vergelijken Sonoff Tapo HomeWizard Zigbee Matter"}, {"url": "smart-lampen.html", "title": "Slimme lampen", "desc": "Beste slimme lampen en bollen", "tags": "slimme lamp LED Zigbee WiFi Matter Philips Hue WiZ Tapo"}, {"url": "slimme-thermostaat-installeren.html", "title": "Slimme thermostaat installeren", "desc": "Tado, Nest en andere thermostaten", "tags": "thermostaat slimme thermostaat Tado Nest installeren OpenTherm radiatorknop TRV"}, {"url": "homewizard-energy-display-review.html", "title": "HomeWizard Energy Display review", "desc": "Eerlijk getest: unboxing en installatie", "tags": "HomeWizard Energy Display review test unboxing P1 meter display"}, {"url": "homewizard-energy-display-deel2.html", "title": "HomeWizard Energy Display eindoordeel", "desc": "Na 2 weken eerlijk eindoordeel", "tags": "HomeWizard Energy Display eindoordeel review Home Assistant koppeling"}, {"url": "plug-in-batterij-laden.html", "title": "Plug-in batterij slim laden", "desc": "Wanneer en hoe laad je een thuisbatterij?", "tags": "thuisbatterij laden zonnepanelen slim opladen strategie"}, {"url": "sluipverbruik-meten-oplossen.html", "title": "Sluipverbruik meten en oplossen", "desc": "Stappenplan met P1-meter en energiemeter", "tags": "sluipverbruik meten P1 meter energiemeter standby nachtverbruik"}, {"url": "blog.html", "title": "Blog — alle artikelen", "desc": "Alle artikelen van StekkerSlim", "tags": "blog artikelen energie smarthome"}, {"url": "vragen.html", "title": "Stel een vraag", "desc": "Stuur je energievraag in", "tags": "vraag contact hulp advies"}, {"url": "over-ons.html", "title": "Over StekkerSlim", "desc": "Wie is StekkerSlim?", "tags": "over ons Remy StekkerSlim"}, {"url": "thuisbatterij-simuleren-home-assistant.html", "title": "Thuisbatterij simuleren in Home Assistant", "desc": "Test met battery_sim op je eigen P1-data", "tags": "Home Assistant thuisbatterij simuleren battery_sim HACS P1 data testen gratis"}, {"url": "tapo-p115-p410m-review.html", "title": "Tapo P115 vs P410M review", "desc": "Twee slimme stekkers van Tapo getest", "tags": "Tapo P115 P410M slimme stekker review test energiemeting"}, {"url": "tapo-p115-p410m-eindoordeel.html", "title": "Tapo P115 vs P410M eindoordeel", "desc": "Welke Tapo-stekker moet je kopen?", "tags": "Tapo P115 P410M eindoordeel vergelijking slimme stekker kopen"}, {"url": "zigbee2mqtt-apparaten-offline.html", "title": "Zigbee2MQTT apparaten offline", "desc": "Zigbee2MQTT offline? Controleer eerst MQTT", "tags": "Zigbee2MQTT offline MQTT broker Home Assistant storing apparaten unavailable"}, {"url": "smartstuff-w1mc-review.html", "title": "Smartstuff Wifi Adapter (W1MC) review", "desc": "P1-dongle met ESPHome 16 dagen getest", "tags": "W1MC Wifi Adapter Smartstuff P1 dongle ESPHome DSMR-API Home Assistant review test HomeWizard SlimmeLezer"}];
 var _icons={"calculator":"🧮","smarthome":"🏠","home":"🏠","blog":"📝","thuis":"🔋","slimme":"⚡","beste":"⚡","plug":"🔌","warm":"🌡️","dynamisch":"📈","energie":"💡","saldering":"☀️","terug":"☀️","zonn":"☀️","vragen":"❓","over":"👤","privacy":"🔒","sluip":"🔍"};
 function _icon(u){for(var k in _icons){if(u.indexOf(k)>-1)return _icons[k];}return "📄";}
 function _hl(t,q){if(!q)return t;var r=new RegExp('('+q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi');return t.replace(r,'<mark>$1</mark>');}
