@@ -105,3 +105,33 @@ Zelfde opzet als eerdere rondes: gratis ontvangen vermelden, geen concept vooraf
 | ThuisbatterijNederland.nl | info@thuisbatterijnederland.nl | NL | Wederzijdse verwijzing zonder betaling of aanbevelingsplicht (wij linken bij installatievragen, zij naar P1/HA-uitleg) | Verstuurd, geen reactie |
 | Victron Energy Benelux | salesbenelux@victronenergy.com | NL | Praktijkverslag Victron + Home Assistant, klein meet-/communicatieproduct in bruikleen, of doorverwijzing | Verstuurd, geen reactie |
 Niet gemaild: Plugwise (alleen contactformulier), SmartHomeShop (alleen supportportaal), plan-d-io (Belgisch hobbyproject, geen product), Sigenergy en Bluetti (geen NL-contactadres gevonden). Gelogd als open: Plugwise- en SmartHomeShop-formulier eventueel handmatig invullen.
+
+## /mailen-ronde 18 dec 2026 — alles verstuurd vanaf info@stekkerslim.nl via Gmail in de browser
+Gecontroleerd in Verzonden: alle 6 mails met afzender info@stekkerslim.nl.
+
+### Reacties
+| Partij | Datum | Reactie | Actie |
+|--------|-------|---------|-------|
+| homeassistanttips.nl (Frank Mazzone) | 18 dec | Wil een **gastbijdrage** plaatsen, in Word, met korte bio | 18 dec geantwoord: apart artikel (geen kopie van de review, om dubbele content te vermijden) over 3 P1-dongles naast elkaar (HomeWizard, SlimmeLezer Mini, Smartstuff) met eigen grafieken + bio met link. Binnen 2 weken in Word. Akkoord van Frank afwachten |
+| Smartstuff (Martijn) | 17 dec | Review goed ontvangen, plus 6 inhoudelijke punten: product heet "Wifi Adapter" (W1MC is het typenummer); dat P1-OUT geen voeding levert is een bewuste keuze (bootloop-risico, data komt wel door); DSMR-API is open source, vrije firmware; SSID-sensor werkt bij hem op ESPHome 2026.11.2; zonder HA bruikbaar zonder app/abonnement; wil log van de herstart zien | 18 dec geantwoord: punten worden in de review verwerkt, vermelding op smartstuff.nl gevraagd (geen verplichting). **Review nog aanpassen** |
+| Indevolt (Jasmine) | 17 dec | Verzoek doorgestuurd naar hun SEO-collega | Afwachten |
+| SlimHuys | 16 dec | hallo@slimhuys.nl **bounced** (mailbox bestaat niet) | 18 dec opnieuw gestuurd naar info@slimhuys.nl (staat op hun site) |
+| HAProfs / Smart Gateways (Roel) | 2 okt (niet eerder gelogd) | Testunits zijn alleen via de webshop te koop | **Afgesloten**: geen gratis sample, geen ruil met een aanbeveling |
+
+### Verstuurd 18 dec
+| Partij | Adres | Soort | Status |
+|--------|-------|-------|--------|
+| homeassistanttips.nl | info@homeassistanttips.nl | Antwoord gastbijdrage | Reactie afwachten |
+| Smartstuff | info@smart-stuff.nl | Antwoord + linkverzoek | Reactie afwachten |
+| SlimHuys | info@slimhuys.nl | Linkverzoek (opnieuw, vorige bounced) | Reactie afwachten |
+| Homey | info@homey.app | Follow-up (eerste mail 23 okt): Energy Dongle als derde in de P1-vergelijking | Laatste follow-up; na ~8 jan zonder reactie afgesloten |
+| Tibber | press@tibber.com | Follow-up (eerste mail 6 okt): Pulse in de P1-vergelijking | Laatste follow-up; na ~8 jan zonder reactie afgesloten |
+| Robbshop.nl | support@robbshop.nl (contactpagina; servicedesk@ uit sept klopte niet meer) | Nieuw: linkverzoek P1-gids + W1MC-review vanuit hun HA-blog | Reactie afwachten |
+
+### Afgesloten 18 dec — geen reactie, geen follow-up (niets nieuws te bieden)
+Shelly (sales.benelux@shelly.com, 6 okt), SMLIGHT (hello@smlight.tech, 6 okt), Jackery (23 okt), Innr (23 okt), Victron Benelux (23 okt), ThuisbatterijNederland.nl (23 okt).
+
+### Nog open
+- The Smart Home Blog (hellosmarthome.nl) en Smarthomegids.nl: alleen een contactformulier, handmatig
+- Remy wil duurdere reviewsamples, vooral plug-in thuisbatterijen. Eerste kandidaat: HomeWizard Plug-In Battery (nog nooit benaderd, past in het P1-cluster). Contactadres nog zoeken
+- GSC Links-check: eerste ronde van januari
