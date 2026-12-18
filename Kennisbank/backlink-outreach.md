@@ -133,5 +133,10 @@ Shelly (sales.benelux@shelly.com, 6 okt), SMLIGHT (hello@smlight.tech, 6 okt), J
 
 ### Nog open
 - The Smart Home Blog (hellosmarthome.nl) en Smarthomegids.nl: alleen een contactformulier, handmatig
-- Remy wil duurdere reviewsamples, vooral plug-in thuisbatterijen. Eerste kandidaat: HomeWizard Plug-In Battery (nog nooit benaderd, past in het P1-cluster). Contactadres nog zoeken
+- Remy wil duurdere reviewsamples, vooral plug-in thuisbatterijen. Eerste kandidaat: HomeWizard Plug-In Battery. **Correctie:** HomeWizard is wél eerder gevraagd. Tamara Huber (t.huber@homewizard.com, thread "StekkerSlim.nl samenwerking HomeWizard") schreef op 7 juli dat het "nog te vroeg" was en dat ze "over een paar maanden" opnieuw naar de resultaten wilde kijken. Vervolgmail met verkoopcijfers in concept, wacht op Remy (Daisycon-cijfers HomeWizard)
 - GSC Links-check: eerste ronde van januari
+
+### Later op 18 dec
+- **Smartstuff (Martijn), 12:43:** gaat een link naar de review opnemen op de productpagina of in een nieuwsbericht, en deelt die zodra hij klaar is. Status: **link toegezegd**.
+- **W1MC-review aangepast** met de 5 inhoudelijke punten van Martijn, live in commit 0e5b5e6. Martijn nog niet apart gemeld; dat kan bij zijn linkbericht.
+- **homeassistanttips.nl:** gastbijdrage verstuurd om 14:01 vanaf info@ (Word, ca. 1000 woorden, 2 eigen grafieken, bio met link naar stekkerslim.nl, links naar de W1MC-review en de P1-gids). Om 14:03 volgde een gecorrigeerde versie: in de eerste stond niet dat de HomeWizard P1 Meter ook gratis was ontvangen. Kopie in de vault: `Projecten/StekkerSlim-bestanden/`. Status: **wacht op plaatsing**.
