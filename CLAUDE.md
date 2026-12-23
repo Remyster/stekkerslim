@@ -127,9 +127,9 @@ nulmeting is: 130 klikken over 16 maanden, waarvan 44 van `smarthome-p1-meter.ht
 | Product | Kanaal | Link | Prijs |
 |---------|--------|------|-------|
 | Marstek Venus E 3.0 | Bol.com (affiliate) | ❌ verwijderd 16-12-2026 — "incl. P1-meter" niet meer leverbaar op Bol, alle Bol-knoppen weg | — |
-| Marstek Venus E 3.0 | Marstek.nl (direct, geen affiliate) | `marstek.nl/product/marstek-venus-e-3-0-plug-charge-thuisbatterij-5-12-kwh-incl-p1-meter/` | €1.199 (gecheckt 14-10-2026, binnen site-range €1.150–€1.300) |
-| Zendure SolarFlow 2400 AC+ | Daisycon 20779 (goedgekeurd) | `glp8.net/c/?si=20779&li=1881195&wi=419188&ws=&dl=products%2Fzendure-solarflow-2400-ac-plus%3Fvariant%3D48055928717567` | €849 actie (adviesprijs €1.089) |
-| Indevolt SolidFlex 3000 AC | Awin 110350 (affiliate) | zie tabel hierboven — code STEKKERSLIM5 voor 5% korting | €789 actie (adviesprijs €1.099, was €849 — QA-audit 14-10-2026 range verbreed naar €789–€1.099) |
+| Marstek Venus E 3.0 | Marstek.nl (direct, geen affiliate) | `marstek.nl/product/marstek-venus-e-3-0-plug-charge-thuisbatterij-5-12-kwh-incl-p1-meter/` | €1.049 laatste voorraad, op = op (gecheckt 23-12-2026, binnen site-range €1.049–€1.300) |
+| Zendure SolarFlow 2400 AC+ | Daisycon 20779 (goedgekeurd) | `glp8.net/c/?si=20779&li=1881195&wi=419188&ws=&dl=products%2Fzendure-solarflow-2400-ac-plus%3Fvariant%3D48055928717567` | €849 actie (adviesprijs €1.289, gecheckt 23-12-2026) |
+| Indevolt SolidFlex 3000 AC | Awin 110350 (affiliate) | zie tabel hierboven — code STEKKERSLIM5 voor 5% korting | €749 actie (adviesprijs €1.099, gecheckt 23-12-2026, binnen site-range €749–€1.099) |
 
 ⚠️ **Marstek Venus E 3.0 is NIET meer leverbaar via Amazon** (ASIN B0FN7SDXMR). En sinds 16-12-2026 ook niet meer via Bol.com (niet leverbaar). Alleen Marstek.nl direct (`rel="noopener"`, geen affiliate). Overstap naar de Venus E 4.0 bewust niet gedaan: valt onder "thuisbatterij-pagina's niet uitbreiden".
 
