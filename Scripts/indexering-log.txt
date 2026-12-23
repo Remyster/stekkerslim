@@ -140,3 +140,13 @@
 2026-12-16 over-ons
 2026-12-16 privacy
 2026-12-16 slimme-stekkers
+2026-12-23 thuisbatterij-zonder-zonnepanelen-2026
+2026-12-23 dynamisch-contract-zonnepanelen-thuisbatterij
+2026-12-23 calculator-thuisbatterij
+2026-12-23 plug-in-batterij-laden
+2026-12-23 smarthome-producten
+2026-12-23 thuisbatterij-top5-2026
+2026-12-23 slimme-thermostaat-installeren
+2026-12-23 sluipverbruik-meten-oplossen
+2026-12-23 athom-esphome-stekker-review
+2026-12-23 slimmelezer-mini-review
