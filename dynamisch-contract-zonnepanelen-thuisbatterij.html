@@ -153,7 +153,7 @@
     "headline": "Dynamisch contract + zonnepanelen + thuisbatterij: loont het in 2026?",
     "description": "Eerlijke rekensommetjes en concrete batterijkeuzes voor de combinatie dynamisch energiecontract, zonnepanelen en thuisbatterij.",
     "datePublished": "2026-05-13",
-    "dateModified": "2026-09-30",
+    "dateModified": "2026-12-23",
     "author": {"@type": "Person", "name": "Remy Egberts"},
     "publisher": {"@type": "Organization", "name": "StekkerSlim.nl", "url": "https://stekkerslim.nl"}
   }
@@ -186,7 +186,7 @@
         "name": "Kan de HomeWizard Plug-In Battery laden vanuit het net voor arbitrage?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Nee. De HomeWizard Plug-In Battery laadt uitsluitend via zonnestroom, niet vanuit het elektriciteitsnet. Voor echte prijsarbitrage heb je een batterij nodig die ook vanuit het net kan laden, zoals de Marstek Venus E 3.0 of de Zendure SolarFlow 2400 AC+."
+          "text": "Ja, met de laadstrategie 'slim met dynamisch tarief' laadt hij op goedkope momenten uit het net. HomeWizard maakt dat laadplan zelf, via de cloud. Je kunt het niet zelf per uur instellen. Wil je zelf bepalen wanneer de batterij laadt, bijvoorbeeld met Home Assistant, dan zijn de Marstek Venus E 3.0 of de Zendure SolarFlow 2400 AC+ flexibeler."
         }
       },
       {
@@ -390,13 +390,13 @@
       <tr><th>Batterij</th><th>Prijs</th><th>Netladen</th><th>Arbitrage</th></tr>
     </thead>
     <tbody>
-      <tr><td>HomeWizard Plug-In Battery (2,7 kWh)</td><td>€1.095–€1.195</td><td style="color:#EF4444;font-weight:700">Nee</td><td style="color:#EF4444">Alleen eigenverbruik</td></tr>
+      <tr><td>HomeWizard Plug-In Battery (2,7 kWh)</td><td>€1.095–€1.195</td><td style="color:var(--groen);font-weight:700">Ja</td><td>Automatisch via de app (cloud), niet zelf in te stellen</td></tr>
       <tr><td>Zendure SolarFlow 2400 AC+ (2,4 kWh)</td><td>€849–€1.089</td><td style="color:var(--groen);font-weight:700">Ja</td><td style="color:var(--groen)">Ja, via MQTT/HA</td></tr>
       <tr><td>Marstek Venus E 3.0 (5,12 kWh)</td><td>€1.049–€1.300</td><td style="color:var(--groen);font-weight:700">Ja</td><td style="color:var(--groen)">Ja, open API/HA</td></tr>
     </tbody>
   </table>
 
-  <p>De <strong>HomeWizard Plug-In Battery</strong> laadt uitsluitend via zonnestroom. Voor eigenverbruik van zonnestroom is hij prima — en als je primair wilt stoppen met terugleveren vanaf 2027, is het alsnog een goede keuze. Maar arbitrage op nachtprijzen is er niet bij.</p>
+  <p>De <strong>HomeWizard Plug-In Battery</strong> kan met de laadstrategie <em>slim met dynamisch tarief</em> ook uit het net laden op goedkope momenten. HomeWizard maakt dat laadplan zelf, op basis van de stroomprijzen, en daarvoor moet je P1 Meter met de HomeWizard-cloud verbonden zijn. In Home Assistant kun je wel de strategie wisselen, maar niet zelf per uur bepalen wanneer hij laadt. Met 800 W en 2,7 kWh is de ruimte voor arbitrage bovendien klein. Wil je stoppen met terugleveren vanaf 2027 en het verder aan HomeWizard overlaten, dan is hij een makkelijke keuze.</p>
 
   <p>De <strong>Marstek Venus E 3.0</strong> (€1.049–€1.300 voor 5,12 kWh) kan wél laden vanuit het net en heeft een open API. Met Home Assistant kun je hem automatisch laten laden op goedkope uren. Een vaste batterij als deze heeft een eigen groep nodig. Hij lijkt bij mensen met een dynamisch contract een populaire keuze, al is de markt volop in beweging.</p>
 

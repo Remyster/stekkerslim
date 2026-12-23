@@ -29,7 +29,7 @@
     "author": {"@type": "Person", "name": "Remy Egberts"},
     "publisher": {"@type": "Organization", "name": "StekkerSlim.nl", "url": "https://stekkerslim.nl"},
     "datePublished": "2026-06-08",
-    "dateModified": "2026-06-08",
+    "dateModified": "2026-12-23",
     "url": "https://stekkerslim.nl/thuisbatterij-zonder-zonnepanelen-2026.html",
     "mainEntityOfPage": "https://stekkerslim.nl/thuisbatterij-zonder-zonnepanelen-2026.html"
   }
@@ -58,7 +58,7 @@
       {
         "@type": "Question",
         "name": "Welke thuisbatterij kan laden vanuit het net?",
-        "acceptedAnswer": {"@type": "Answer", "text": "Niet alle thuisbatterijen kunnen dat. De HomeWizard Plug-In Battery laadt uitsluitend via zonnepanelen — aansluitend op het net voor laden is technisch niet mogelijk met dit model. De Zendure SolarFlow 2400 AC+ en de Marstek Venus E kunnen wél laden vanuit het net en zijn daarmee geschikt voor gebruik zonder zonnepanelen."}
+        "acceptedAnswer": {"@type": "Answer", "text": "De Zendure SolarFlow 2400 AC+ en de Marstek Venus E kunnen laden vanuit het net en je kunt ze zelf aansturen, ook met Home Assistant. De HomeWizard Plug-In Battery kan het ook, met de laadstrategie 'slim met dynamisch tarief', maar dan bepaalt HomeWizard via de cloud wanneer hij laadt."}
       },
       {
         "@type": "Question",
@@ -386,9 +386,9 @@
   <p>Dit is het punt waar mensen de fout in gaan. Niet elke thuisbatterij kan laden vanuit het stroomnet.</p>
 
   <div class="product-card nee">
-    <span class="badge badge-nee">❌ Niet geschikt</span>
-    <h3>HomeWizard Plug-In Battery — €1.095–€1.195 · 2,688 kWh</h3>
-    <p>De HomeWizard Plug-In Battery is een uitstekend product, maar hij kan <strong>technisch niet laden vanuit het net</strong>. Hij is specifiek ontworpen om overtollige zonnestroom op te slaan. Zonder panelen is dit model voor jou geen optie — koop hem niet met dit doel voor ogen. Heb je wél zonnepanelen? Dan is dit juist de makkelijkste keuze — lees de <a href="thuisbatterij-top5-2026.html">volledige vergelijking</a>.</p>
+    <span class="badge" style="background:#FEF3C7;color:#92400E">⚠️ Kan, met kanttekening</span>
+    <h3>HomeWizard Plug-In Battery: €1.095–€1.195 · 2,688 kWh</h3>
+    <p>Met de laadstrategie <strong>slim met dynamisch tarief</strong> laadt de HomeWizard Plug-In Battery op goedkope momenten uit het net. HomeWizard maakt dat laadplan zelf, via de cloud. Je kunt het niet zelf per uur instellen, ook niet in Home Assistant. Met 800 W en 2,7 kWh is de besparing zonder zonnepanelen bovendien klein. Hij is vooral gemaakt om zonnestroom op te slaan: heb je panelen, dan is dit juist de makkelijkste keuze. Lees de <a href="thuisbatterij-top5-2026.html">volledige vergelijking</a>.</p>
   </div>
 
   <div class="product-card">
@@ -407,7 +407,7 @@
 
   <table class="comparison-table">
     <tr><th>Batterij</th><th>Laden uit net?</th><th>Capaciteit</th><th>HA-integratie</th><th>Prijs</th></tr>
-    <tr><td>HomeWizard Plug-In Battery</td><td class="bad">Nee</td><td>2,688 kWh</td><td class="good">Ja</td><td>€1.095–€1.195</td></tr>
+    <tr><td>HomeWizard Plug-In Battery</td><td>Ja, automatisch via de app</td><td>2,688 kWh</td><td class="good">Ja</td><td>€1.095–€1.195</td></tr>
     <tr><td>Zendure SolarFlow 2400 AC+</td><td class="good">Ja</td><td>2,4 kWh</td><td class="good">Ja (MQTT)</td><td>€849–€1.089</td></tr>
     <tr><td>Marstek Venus E 3.0</td><td class="good">Ja</td><td>5,12 kWh</td><td class="good">Ja (API)</td><td>€1.049–€1.300</td></tr>
   </table>
@@ -461,7 +461,7 @@
   <p>Dat kan, maar de rekensom is strenger. Zonder zonnepanelen laad je de batterij vanuit het net op een goedkoop moment en gebruik je die stroom als de prijs hoog is. Daarvoor heb je een dynamisch energiecontract nodig. De jaarlijkse besparing ligt realistisch op €80–€200, wat bij de meeste batterijprijzen neerkomt op een terugverdientijd van 6–15 jaar.</p>
 
   <h3>Welke thuisbatterij kan laden vanuit het net?</h3>
-  <p>Niet alle thuisbatterijen kunnen dat. De <strong>HomeWizard Plug-In Battery</strong> laadt uitsluitend via zonnepanelen — aansluiten op het net voor laden is technisch niet mogelijk met dit model. De <strong>Zendure SolarFlow 2400 AC+</strong> en de <strong>Marstek Venus E</strong> kunnen wél laden vanuit het net en zijn daarmee geschikt voor gebruik zonder zonnepanelen.</p>
+  <p>De <strong>Zendure SolarFlow 2400 AC+</strong> en de <strong>Marstek Venus E</strong> kunnen laden vanuit het net en je kunt ze zelf aansturen, ook met Home Assistant. De <strong>HomeWizard Plug-In Battery</strong> kan het ook, met de laadstrategie <em>slim met dynamisch tarief</em>, maar dan bepaalt HomeWizard via de cloud wanneer hij laadt.</p>
 
   <h3>Hoeveel kun je verdienen met een thuisbatterij op dynamisch tarief?</h3>
   <p>Bij een realistische marge van €0,12–€0,18/kWh na laadverliezen en 200–250 laadcycli per jaar verdien je €80–€180 per jaar met een batterij van 2–3 kWh. In een uitzonderlijk goed jaar met grote prijspieken kan dat oplopen tot €250. Reken altijd met de conservatieve kant — het gemiddelde prijsverschil in Nederland is kleiner dan mensen verwachten.</p>
