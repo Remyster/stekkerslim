@@ -152,9 +152,11 @@ function controles(t) {
   push(streepjes.length === 0, 'Geen gedachtestreepjes in de tekst',
     streepjes.length + 'x een — of – of -- in de lopende tekst. Vervang door komma, punt, dubbele punt of haakjes.');
 
-  const fotos = (t.match(/<!--\s*FOTO:/gi) || []).length;
+  // Een ingevulde foto (lokale <img>) telt ook: anders faalt een pagina zodra alle FOTO-plekken echt gevuld zijn
+  const fotos = (t.match(/<!--\s*FOTO:/gi) || []).length
+    + (t.match(/<img\s[^>]*src\s*=\s*["'](?!https?:|data:)[^"']+["']/gi) || []).length;
   push(fotos > 0, 'Foto-plekken aangegeven (' + fotos + ')',
-    'Geen enkele <!-- FOTO: ... --> regel gevonden. Zonder beeld leest het als een handleiding.');
+    'Geen enkele <!-- FOTO: ... --> regel of lokale <img> gevonden. Zonder beeld leest het als een handleiding.');
 
   const imgs = (t.match(/<img\s[^>]*src\s*=\s*["'][^"']+["']/gi) || [])
     .filter(s => !/^\s*<img[^>]*src\s*=\s*["'](https?:|data:)/i.test(s));

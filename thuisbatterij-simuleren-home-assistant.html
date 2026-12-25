@@ -358,7 +358,7 @@
 
   <p>Een paar dingen om te weten:</p>
   <ul>
-    <li><code>energy_import_tariff</code> en <code>energy_export_tariff</code> werken met elke entity ID, dus ook een EnergyZero- of Nordpool-templatesensor als je op dynamisch tarief zit. Er is ook een oudere, gecombineerde <code>energy_tariff</code>-optie, maar de losse import/export-variant geeft een preciezer beeld.</li>
+    <li><code>energy_import_tariff</code> en <code>energy_export_tariff</code> werken met elke entity ID, dus ook een EnergyZero- of Nordpool-templatesensor als je op dynamisch tarief zit. Gebruik voor de import dan je all-in prijs: met de kale beursprijs waardeert de simulatie elke vermeden kWh te laag. Hoe je die sensor maakt staat in <a href="dynamische-stroomprijzen-home-assistant.html">dynamische stroomprijzen in Home Assistant instellen</a>. Er is ook een oudere, gecombineerde <code>energy_tariff</code>-optie, maar de losse import/export-variant geeft een preciezer beeld.</li>
     <li><code>solar_energy_sensor</code> en <code>nominal_inverter_power_kw</code> zijn optioneel en capt het laadvermogen op je zonneproductie, relevant als je panelen in het spel zijn.</li>
     <li><strong>Geen ingebouwde arbitrage-optimalisatie.</strong> <code>battery_sim</code> rekent, maar het beslist niet zelf wanneer laden of ontladen slim is. Wil je dat simuleren, dan stuur je dat zelf via automations met de modi <code>charge_only</code>, <code>discharge_only</code> en dergelijke.</li>
   </ul>

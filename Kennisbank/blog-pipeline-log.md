@@ -139,3 +139,13 @@ Gekozen uit stap 2 (rang 1). Stap 3 zei nieuwe blog, stap 2 verdieping: nieuwe p
 - Interne links vanuit `zonnestroom-zelf-gebruiken-zonder-thuisbatterij.html` (stap 5), `homeassistant-energie-besparen.html` (na de wasmachine-kaarten), `smarthome-p1-meter.html` (na de automatiseringskaarten) en `wasmachine-dynamisch-tarief.html` (Home Assistant-sectie).
 - Kennisbank: `blogs-gepubliceerd.md`, `site-structuur.md`.
 - Nog niet gecommit, wacht op akkoord van Remy.
+
+## Run 23–25 dec 2026: Dynamische stroomprijzen in Home Assistant (all-in)
+Nieuwe pagina `dynamische-stroomprijzen-home-assistant.html`. Outline 23 dec, pagina geschreven en 13 edits uit de stap 7-reviews (Grok, Perplexity, Gemini, DeepSeek) verwerkt op 23 dec. Template-sensor getest in Remy's eigen HA (handmatige som = sensorwaarde 0,2896, unavailable valt niet terug op 0, EnergyZero vraagt geen account). Vondst uit de HA-docs: EnergyZero-marktprijs is al incl. btw, Nord Pool niet. Remy heeft geen dynamisch contract, daarom geen factuurvergelijking, alleen de methode. Screenshot 5 (48-uursgrafiek Nord Pool + all-in) gemaakt op 25 dec.
+
+### Stap 9 — ingehaakt (25 dec 2026)
+- `sitemap.xml`: regel toegevoegd (lastmod 2026-12-25, priority 0.85).
+- `blog.html`: kaart bovenaan de sectie Smarthome en DIY.
+- Interne links vanuit `kwartierprijzen-slimme-stekker.html` (onder het nordpool-voorbeeld: kale prijs ≠ rekening), `homeassistant-energie-besparen.html` (#stappenplan, stap 1) en `thuisbatterij-simuleren-home-assistant.html` (bij energy_import_tariff).
+- `Scripts/check-pagina.js`: lokale `<img>` telt nu mee bij de foto-check (faalde zodra alle FOTO-plekken gevuld waren).
+- Kennisbank: `blogs-gepubliceerd.md`, `site-structuur.md`, dit log.

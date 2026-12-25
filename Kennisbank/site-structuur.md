@@ -59,6 +59,7 @@ trafficbron van de site. Nieuwe content en interne links horen hier eerst te lan
 - `slimmelezer-mini-review.html` — eerste verslag SlimmeLezer Mini van Zuidwijk (gratis sample, geen affiliate), 23 oktober 2026
 - `zonnestroom-automatiseren-home-assistant.html` — Home Assistant-automatisering op teruglevering (melding eerst, dan schakelen), met eigen terugblik op hoe vaak de trigger afging, 13 november 2026
 - `smartstuff-w1mc-review.html` — review Smartstuff W1MC P1-dongle (gratis sample, geen affiliate), 16 dagen eigen meetdata naast HomeWizard P1 Meter, 16 december 2026
+- `dynamische-stroomprijzen-home-assistant.html` — all-in stroomprijssensor in Home Assistant (EnergyZero of Nord Pool + template met opslag, energiebelasting en btw), getest in Remy's eigen HA, 5 eigen screenshots, geen affiliate, 25 december 2026
 - `slimme-stekkers.html`
 - `beste-slimme-stekker-2026.html`
 - `kwartierprijzen-slimme-stekker.html`

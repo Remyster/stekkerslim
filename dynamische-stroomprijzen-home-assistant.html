@@ -1,0 +1,608 @@
+﻿<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <!-- Google Analytics 4 — vervang G-RKF36BF7DB met jouw eigen Measurement ID via analytics.google.com -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-RKF36BF7DB"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-RKF36BF7DB');
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Stel dynamische stroomprijzen in Home Assistant in met EnergyZero of Nord Pool. Reken met opslag, belasting en btw en controleer zelf je all-in prijs.">
+  <link rel="canonical" href="https://stekkerslim.nl/dynamische-stroomprijzen-home-assistant.html">
+  <title>Dynamische stroomprijzen in Home Assistant (all-in)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root{--groen:#00D17A;--navy:#0B1628;--licht:#F4F7F2;--wit:#ffffff;--grijs:#6B7280;--grijs-licht:#E8EDF2;--accent:#FFD23F;--radius:14px;--shadow:0 4px 24px rgba(0,0,0,0.08)}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'DM Sans',sans-serif;background:var(--wit);color:var(--navy);line-height:1.6}
+    nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,0.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--grijs-licht);padding:0 24px}
+    .nav-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:64px}
+    .logo{font-family:'Outfit',sans-serif;font-weight:900;font-size:1.4rem;color:var(--navy);text-decoration:none;display:flex;align-items:center;gap:8px}
+    .logo span{color:var(--groen)}.logo-icon{width:32px;height:32px;background:var(--groen);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1rem}
+    .nav-links{display:flex;gap:32px;list-style:none}.nav-links a{text-decoration:none;color:var(--navy);font-size:0.9rem;font-weight:500}.nav-links a:hover{color:var(--groen)}
+    .nav-cta{background:var(--groen);color:var(--wit)!important;padding:8px 18px;border-radius:8px;font-weight:600!important}
+    .page-hero{background:var(--navy);padding:56px 24px}
+    .page-hero-inner{max-width:800px;margin:0 auto}
+    .breadcrumb{color:rgba(255,255,255,0.4);font-size:0.82rem;margin-bottom:16px}.breadcrumb a{color:rgba(255,255,255,0.4);text-decoration:none}.breadcrumb a:hover{color:var(--groen)}
+    .article-tag{display:inline-block;background:rgba(255,210,63,0.2);color:var(--accent);padding:4px 12px;border-radius:99px;font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:16px}
+    .page-hero h1{font-family:'Outfit',sans-serif;font-weight:900;font-size:clamp(1.8rem,3.5vw,2.5rem);color:var(--wit);margin-bottom:16px;line-height:1.15}
+    .article-meta{color:rgba(255,255,255,0.4);font-size:0.82rem}
+    .urgency-banner{background:rgba(239,68,68,0.15);border:1px solid rgba(239,68,68,0.3);border-radius:12px;padding:16px 20px;margin-top:24px;color:var(--wit);font-size:0.88rem}
+    .urgency-banner strong{color:#FCA5A5}
+    .article-body{max-width:800px;margin:0 auto;padding:56px 24px}
+    .article-body h2{font-family:'Outfit',sans-serif;font-weight:800;font-size:1.4rem;margin:40px 0 12px}
+    .article-body h3{font-family:'Outfit',sans-serif;font-weight:700;font-size:1.1rem;margin:28px 0 8px}
+    .article-body p{color:#374151;font-size:0.95rem;line-height:1.75;margin-bottom:16px}
+    .article-body ul,.article-body ol{padding-left:24px;color:#374151;font-size:0.95rem;line-height:1.8;margin-bottom:16px}
+    .article-body li{margin-bottom:6px}
+    .highlight-box{background:var(--licht);border-left:4px solid var(--groen);border-radius:0 12px 12px 0;padding:16px 20px;margin:24px 0;font-size:0.92rem}
+    .warning-box{background:rgba(255,210,63,0.1);border-left:4px solid var(--accent);border-radius:0 12px 12px 0;padding:16px 20px;margin:24px 0;font-size:0.92rem}
+    .comparison-table{width:100%;border-collapse:collapse;margin:20px 0;font-size:0.88rem}
+    .comparison-table th{background:var(--navy);color:var(--wit);padding:10px 14px;text-align:left}
+    .comparison-table td{padding:10px 14px;border-bottom:1px solid var(--grijs-licht)}
+    .comparison-table tr:last-child td{border-bottom:none}
+    .good{color:var(--groen);font-weight:700}.bad{color:#EF4444;font-weight:700}
+    .scenario-cards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin:24px 0}
+    .scenario-card{border-radius:14px;padding:20px}
+    .scenario-card.voor{background:rgba(0,209,122,0.08);border:1px solid rgba(0,209,122,0.25)}
+    .scenario-card.na{background:rgba(239,68,68,0.06);border:1px solid rgba(239,68,68,0.2)}
+    .scenario-card h4{font-family:'Outfit',sans-serif;font-weight:700;font-size:0.9rem;margin-bottom:12px}
+    .scenario-card.voor h4{color:var(--groen)}.scenario-card.na h4{color:#EF4444}
+    .scenario-card p{font-size:0.85rem;color:var(--grijs);margin:0}
+    .scenario-card .big-num{font-family:'Outfit',sans-serif;font-weight:900;font-size:1.6rem;margin-bottom:4px}
+    .scenario-card.voor .big-num{color:var(--groen)}.scenario-card.na .big-num{color:#EF4444}
+    .action-list{display:flex;flex-direction:column;gap:12px;margin:24px 0}
+    .action-item{display:flex;gap:16px;align-items:flex-start;padding:16px;background:var(--licht);border-radius:12px}
+    .action-num{width:32px;height:32px;min-width:32px;background:var(--groen);color:var(--navy);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Outfit',sans-serif;font-weight:900;font-size:0.9rem}
+    .action-item h4{font-family:'Outfit',sans-serif;font-weight:700;font-size:0.9rem;margin-bottom:4px}
+    .action-item p{font-size:0.83rem;color:var(--grijs);margin:0}
+    .toc{background:var(--licht);border-radius:14px;padding:24px;margin-bottom:40px}
+    .toc h4{font-family:'Outfit',sans-serif;font-weight:700;font-size:0.9rem;margin-bottom:12px}
+    .toc ol{padding-left:20px;font-size:0.88rem;line-height:2}
+    .toc a{color:var(--navy);text-decoration:none}.toc a:hover{color:var(--groen)}
+    .disclaimer-box{background:var(--licht);border-radius:12px;padding:16px 20px;font-size:0.82rem;color:var(--grijs);margin-top:40px;line-height:1.6}
+    .related-articles{background:var(--licht);padding:48px 24px}
+    .related-inner{max-width:800px;margin:0 auto}
+    .related-inner h3{font-family:'Outfit',sans-serif;font-weight:800;font-size:1.2rem;margin-bottom:20px}
+    .related-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .related-card{background:var(--wit);border-radius:14px;padding:20px;text-decoration:none;color:inherit;transition:box-shadow .2s;display:block}
+    .related-card:hover{box-shadow:var(--shadow)}
+    .related-card .tag{font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--groen);margin-bottom:6px}
+    .related-card h4{font-family:'Outfit',sans-serif;font-weight:700;font-size:0.95rem;line-height:1.3}
+    .cta-section{background:var(--navy);padding:56px 24px;text-align:center}
+    .cta-section h2{font-family:'Outfit',sans-serif;font-weight:800;font-size:1.6rem;color:var(--wit);margin-bottom:12px}
+    .cta-section p{color:rgba(255,255,255,.6);margin-bottom:24px}
+    .btn-primary{background:var(--groen);color:var(--navy);padding:14px 28px;border-radius:10px;font-weight:700;text-decoration:none;display:inline-block;transition:transform .2s}
+    .btn-primary:hover{transform:translateY(-2px)}
+    footer{background:var(--navy);padding:40px 24px 24px;color:rgba(255,255,255,.5)}
+    .footer-inner{max-width:1100px;margin:0 auto}
+    .footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:32px}
+    .footer-brand p{font-size:.85rem;margin-top:12px;line-height:1.7;max-width:260px}
+    .footer-col h4{font-family:'Outfit',sans-serif;color:var(--wit);font-size:.9rem;font-weight:700;margin-bottom:14px}
+    .footer-col ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+    .footer-col a{color:rgba(255,255,255,.5);text-decoration:none;font-size:.85rem}.footer-col a:hover{color:var(--groen)}
+    .footer-bottom{border-top:1px solid rgba(255,255,255,.08);padding-top:20px;display:flex;justify-content:space-between;font-size:.8rem}
+    @media(max-width:700px){.scenario-cards,.related-grid{grid-template-columns:1fr}.footer-top{grid-template-columns:1fr 1fr}.nav-links{display:none}}
+    .nav-dropdown{position:relative}.nav-dropdown>a{cursor:pointer;display:flex;align-items:center;gap:4px}.nav-dropdown>a::after{content:'\25be';font-size:.75rem}.nav-dropdown-menu{display:none;position:absolute;top:100%;padding-top:8px;left:0;background:#fff;border-radius:12px;box-shadow:0 8px 32px rgba(0,0,0,.12);min-width:200px;padding:8px;z-index:200;border:1px solid var(--grijs-licht)}.nav-dropdown-menu a{display:block;padding:8px 14px;border-radius:8px;font-size:.88rem;color:var(--navy);text-decoration:none;font-weight:500;white-space:nowrap}.nav-dropdown-menu a:hover{background:var(--licht);color:var(--groen)}
+  
+    /* === ZOEKBALK === */
+    .nav-search-wrap{position:relative}
+    .nav-search-btn{background:none;border:none;cursor:pointer;padding:8px;color:var(--grijs);display:flex;align-items:center;transition:color .2s;border-radius:8px}
+    .nav-search-btn:hover,.nav-search-btn.open{color:var(--groen)}
+    .nav-search-btn svg{width:20px;height:20px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .nav-search-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.25);z-index:199;backdrop-filter:blur(2px)}
+    .nav-search-overlay.open{display:block}
+    .nav-search-box{display:none;position:fixed;top:68px;left:50%;transform:translateX(-50%);width:min(600px,92vw);background:#fff;border-radius:16px;box-shadow:0 16px 48px rgba(0,0,0,0.18);z-index:200;overflow:hidden}
+    .nav-search-box.open{display:block}
+    .nav-search-inner{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--grijs-licht)}
+    .nav-search-inner svg{width:20px;height:20px;stroke:var(--grijs);stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+    .nav-search-input{flex:1;border:none;outline:none;font-family:'DM Sans',sans-serif;font-size:1rem;color:var(--navy);background:transparent}
+    .nav-search-input::placeholder{color:#aaa}
+    .nav-search-clear{background:none;border:none;cursor:pointer;color:var(--grijs);font-size:1.1rem;padding:0 4px;display:none}
+    .nav-search-clear.show{display:block}
+    .nav-search-results{max-height:400px;overflow-y:auto}
+    .nav-search-result{display:flex;align-items:flex-start;gap:12px;padding:12px 18px;text-decoration:none;color:var(--navy);transition:background .15s;border-bottom:1px solid rgba(0,0,0,0.04)}
+    .nav-search-result:last-child{border-bottom:none}
+    .nav-search-result:hover{background:var(--licht)}
+    .nsr-icon{font-size:1.3rem;flex-shrink:0;margin-top:1px}
+    .nsr-content{}
+    .nsr-title{font-weight:600;font-size:0.88rem;color:var(--navy);margin-bottom:2px}
+    .nsr-title mark{background:rgba(0,209,122,0.2);color:var(--navy);border-radius:3px;padding:0 2px}
+    .nsr-desc{font-size:0.78rem;color:var(--grijs);line-height:1.4}
+    .nav-search-hint{padding:14px 18px;text-align:center;color:#aaa;font-size:0.82rem}
+    .nav-search-footer{padding:10px 18px;border-top:1px solid var(--grijs-licht);text-align:right;font-size:0.72rem;color:#bbb}
+    @media(max-width:600px){.nav-search-box{top:58px}}
+
+    .hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:8px}
+    .hamburger span{display:block;width:24px;height:2px;background:var(--navy);border-radius:2px;transition:all .3s}
+    .mobile-menu{display:none;position:fixed;top:64px;left:0;right:0;background:var(--wit);z-index:99;padding:16px;box-shadow:0 8px 32px rgba(0,0,0,.1);flex-direction:column;gap:4px}
+    .mobile-menu.open{display:flex}
+    .mobile-menu a{padding:12px 16px;color:var(--navy);text-decoration:none;font-weight:600;font-size:0.95rem;border-radius:10px;transition:background .2s}
+    .mobile-menu a:hover{background:var(--licht)}
+    .mobile-menu .mob-cta{background:var(--groen);color:var(--navy)!important;margin-top:8px;text-align:center}
+    @media(max-width:900px){.nav-links{display:none}.hamburger{display:flex}}
+  .sticky-cta{position:fixed;bottom:0;left:0;right:0;background:rgba(11,22,40,0.97);backdrop-filter:blur(8px);padding:12px 20px;z-index:150;transform:translateY(110%);transition:transform .35s ease;border-top:2px solid var(--groen)}
+  .sticky-cta.show{transform:none}
+  .sticky-cta-inner{max-width:800px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  .sticky-cta-txt{color:rgba(255,255,255,0.85);font-size:0.85rem;font-weight:600}
+  .sticky-cta-txt small{display:block;color:rgba(255,255,255,0.4);font-weight:400;font-size:0.75rem}
+  .sticky-cta a.scta-btn{background:var(--groen);color:var(--navy);padding:11px 22px;border-radius:9px;font-family:'Outfit',sans-serif;font-weight:800;font-size:0.88rem;text-decoration:none;white-space:nowrap}
+  .sticky-close{background:none;border:none;color:rgba(255,255,255,0.4);font-size:1.1rem;cursor:pointer;padding:4px}
+  @media(max-width:600px){.sticky-cta-txt small{display:none}}  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Dynamische stroomprijzen in Home Assistant: de echte all-in prijs instellen",
+    "description": "Stel dynamische stroomprijzen in Home Assistant in met EnergyZero of Nord Pool. Reken met opslag, belasting en btw voor het echte all-in tarief.",
+    "author": {"@type": "Person", "name": "Remy Egberts"},
+    "publisher": {"@type": "Organization", "name": "StekkerSlim.nl", "url": "https://stekkerslim.nl"},
+    "datePublished": "2026-12-25",
+    "dateModified": "2026-12-25",
+    "url": "https://stekkerslim.nl/dynamische-stroomprijzen-home-assistant.html",
+    "mainEntityOfPage": "https://stekkerslim.nl/dynamische-stroomprijzen-home-assistant.html"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [{"@type":"ListItem","position":1,"name":"StekkerSlim","item":"https://stekkerslim.nl"},{"@type":"ListItem","position":2,"name":"Smarthome","item":"https://stekkerslim.nl/smarthome-producten.html"},{"@type":"ListItem","position":3,"name":"Dynamische stroomprijzen in Home Assistant","item":"https://stekkerslim.nl/dynamische-stroomprijzen-home-assistant.html"}]
+  }
+  </script>
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="StekkerSlim.nl" />
+  <meta property="og:title" content="Dynamische stroomprijzen in Home Assistant (all-in)" />
+  <meta property="og:description" content="Je kale beursprijs in Home Assistant is te laag. Zo bouw je een all-in prijssensor met opslag, energiebelasting en btw." />
+  <meta property="og:image" content="https://stekkerslim.nl/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:url" content="https://stekkerslim.nl/dynamische-stroomprijzen-home-assistant.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://stekkerslim.nl/og-image.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Wat is het verschil tussen de marktprijs- en de all-in-sensor in Home Assistant?",
+        "acceptedAnswer": {"@type": "Answer", "text": "De marktprijs is de groothandelsprijs per kWh. De all-in prijs telt daar de opslag van je leverancier, energiebelasting en btw bij op, en ligt dus vrijwel altijd hoger. Voor kosten in je energiedashboard en voor vaste prijsdrempels in automatiseringen heb je de all-in prijs nodig."}
+      },
+      {
+        "@type": "Question",
+        "name": "Kan ik de EnergyZero-integratie gebruiken als ik bij een andere leverancier zit?",
+        "acceptedAnswer": {"@type": "Answer", "text": "Ja, maar gebruik dan alleen de marktprijs-sensor. De all-in sensoren rekenen met de tarieven van EnergyZero en kloppen niet automatisch voor jouw contract. Neem de marktprijs als basis voor een eigen template-sensor, en let op: die marktprijs is volgens de documentatie al inclusief btw."}
+      },
+      {
+        "@type": "Question",
+        "name": "Waarom klopt de prijs van de Nord Pool-integratie niet met mijn energierekening?",
+        "acceptedAnswer": {"@type": "Answer", "text": "Omdat die integratie volgens de Home Assistant-documentatie alleen de basisprijs toont, zonder btw en zonder andere kosten. Dat is geen fout van de integratie. De opslag van je leverancier, de energiebelasting en de btw tel je zelf op met een template-sensor."}
+      },
+      {
+        "@type": "Question",
+        "name": "Hoe pas ik mijn opslag of energiebelasting aan zonder YAML te bewerken?",
+        "acceptedAnswer": {"@type": "Answer", "text": "Zet die bedragen in input_number-helpers en laat je template-sensor naar die helpers verwijzen. Verandert je tarief, bijvoorbeeld per 1 januari, dan pas je alleen een getal aan in de helper. De YAML blijft hetzelfde."}
+      },
+      {
+        "@type": "Question",
+        "name": "Rekent mijn leverancier per uur of per kwartier af, en wat stel ik in?",
+        "acceptedAnswer": {"@type": "Answer", "text": "Dat staat in je contract of in de app van je leverancier. Stel in Home Assistant hetzelfde interval in. Bij EnergyZero kies je dat in de opties van de integratie. Volgens de documentatie werkt de Nord Pool-integratie nu per uur en stapt hij vanzelf over op kwartieren zodra de markt dat doet."}
+      },
+      {
+        "@type": "Question",
+        "name": "Werkt de all-in formule ook bij negatieve stroomprijzen?",
+        "acceptedAnswer": {"@type": "Answer", "text": "Ja, de formule rekent gewoon door. Een negatieve marktprijs plus opslag en energiebelasting kan nog steeds een positieve all-in prijs opleveren. Hoe jouw leverancier de btw berekent op een uur met een negatieve prijs, kan verschillen. Leg zo'n uur daarom even naast je app."}
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+<nav>
+  <div class="nav-inner">
+    <a href="/" class="logo"><div class="logo-icon">⚡</div>Stekker<span>Slim</span></a>
+    <ul class="nav-links">
+      <li class="nav-dropdown">
+        <a href="index.html#calculators">Calculators</a>
+        <div class="nav-dropdown-menu">
+          <a href="calculator-zonnepanelen.html">☀️ Zonnepanelen</a>
+          <a href="calculator-thuisbatterij.html">🔋 Thuisbatterij</a>
+          <a href="calculator-laadpaal.html">🔌 Laadpaal</a>
+          <a href="calculator-energiekosten.html">💡 Energiekosten</a>
+          <a href="calculator-warmtepomp.html">🌡️ Warmtepomp</a>
+          <a href="energiebespaar-calculator.html">🔋 Energiebespaar calculator</a>
+        </div>
+      </li>
+      <li><a href="blog.html">Blog</a></li>
+      <li class="nav-dropdown">
+        <a href="smarthome-producten.html">Smarthome</a>
+        <div class="nav-dropdown-menu">
+          <a href="smarthome-p1-meter.html">📡 P1 meter + Home Assistant</a>
+          <a href="homeassistant-energie-besparen.html">🏠 Home Assistant automatiseren</a>
+          <a href="sluipverbruik-meten-oplossen.html">🔍 Sluipverbruik opsporen</a>
+          <a href="beste-slimme-stekker-2026.html">🔌 Beste slimme stekkers</a>
+          <a href="slimme-thermostaat-installeren.html">🌡️ Slimme thermostaat</a>
+          <a href="smarthome-producten.html">🛒 Alle smarthome-producten</a>
+        </div>
+      </li>
+      <li><a href="vragen.html">Stel een vraag</a></li>
+      <li><a href="index.html#vergelijken" class="nav-cta">Vergelijk contracten</a></li>
+    </ul>
+    <div class="nav-search-wrap" id="navSearchWrap">
+      <button class="nav-search-btn" id="navSearchBtn" onclick="navSearchToggle()" aria-label="Zoeken op StekkerSlim">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </button>
+    </div>
+    <div class="nav-search-overlay" id="navSearchOverlay" onclick="navSearchClose()"></div>
+    <div class="nav-search-box" id="navSearchBox">
+      <div class="nav-search-inner">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input class="nav-search-input" id="navSearchInput" type="text" placeholder="Zoek op stekkerslim.nl… (bijv. saldering, Zigbee, batterij)" oninput="navSearchQuery(this.value)" onkeydown="navSearchKey(event)" autocomplete="off" spellcheck="false">
+        <button class="nav-search-clear" id="navSearchClear" onclick="navSearchReset()" aria-label="Wissen">✕</button>
+      </div>
+      <div class="nav-search-results" id="navSearchResults">
+        <div class="nav-search-hint">Typ een onderwerp — bijv. <em>saldering</em>, <em>Zigbee</em>, <em>thuisbatterij</em></div>
+      </div>
+      <div class="nav-search-footer">StekkerSlim.nl — eerlijk energieadvies</div>
+    </div>
+    <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="calculator-zonnepanelen.html" onclick="closeMenu()">☀️ Zonnepanelen</a>
+  <a href="calculator-thuisbatterij.html" onclick="closeMenu()">🔋 Thuisbatterij</a>
+  <a href="calculator-laadpaal.html" onclick="closeMenu()">🔌 Laadpaal</a>
+  <a href="calculator-energiekosten.html" onclick="closeMenu()">💡 Energiekosten</a>
+  <a href="calculator-warmtepomp.html" onclick="closeMenu()">🌡️ Warmtepomp</a>
+  <a href="energiebespaar-calculator.html" onclick="closeMenu()">🔋 Energiebespaar calculator</a>
+  <a href="blog.html" onclick="closeMenu()">📝 Blog & Artikelen</a>
+  <a href="smarthome-producten.html" onclick="closeMenu()">🏠 Smarthome</a>
+  <a href="smarthome-p1-meter.html" onclick="closeMenu()">📡 P1 meter + Home Assistant</a>
+  <a href="homeassistant-energie-besparen.html" onclick="closeMenu()">🏠 Home Assistant automatiseren</a>
+  <a href="sluipverbruik-meten-oplossen.html" onclick="closeMenu()">🔍 Sluipverbruik opsporen</a>
+  <a href="slimme-stekkers.html" onclick="closeMenu()">🔌 Slimme stekkers</a>
+  <a href="smart-lampen.html" onclick="closeMenu()">💡 Smart lampen</a>
+  <a href="smarthome-uitleg.html" onclick="closeMenu()">📖 Uitleg protocollen</a>
+  <a href="vragen.html" onclick="closeMenu()">❓ Stel een vraag</a>
+  <a href="over-ons.html" onclick="closeMenu()">👋 Over ons</a>
+  <a href="index.html#vergelijken" class="mob-cta" onclick="closeMenu()">⚡ Vergelijk contracten</a>
+</div>
+
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <div class="breadcrumb"><a href="/">Home</a> › <a href="smarthome-producten.html">Smarthome</a></div>
+    <div class="article-tag">🏠 Home Assistant</div>
+    <h1>Dynamische stroomprijzen in Home Assistant: de echte all-in prijs instellen</h1>
+    <div class="article-meta">Gepubliceerd: 25 december 2026 · Leestijd: 9 minuten</div>
+  </div>
+</div>
+
+<div class="article-body">
+
+  <div class="toc">
+    <h4>📋 Inhoud van dit artikel</h4>
+    <ol>
+      <li><a href="#te-laag">Waarom de kale beursprijs te laag is</a></li>
+      <li><a href="#wat-nodig">Wat je nodig hebt</a></li>
+      <li><a href="#energyzero">Optie 1: dynamische stroomprijzen via EnergyZero</a></li>
+      <li><a href="#nordpool-template">Optie 2: dynamische stroomprijzen via Nord Pool en een eigen all-in sensor</a></li>
+      <li><a href="#controleren">All-in prijs controleren tegen je leveranciersapp</a></li>
+      <li><a href="#gebruiken">De sensor gebruiken in dashboard en automatiseringen</a></li>
+      <li><a href="#fouten">5 veelgemaakte fouten</a></li>
+      <li><a href="#faq">Veelgestelde vragen</a></li>
+    </ol>
+  </div>
+
+  <div style="background:var(--licht);border-radius:14px;padding:24px 28px;margin-bottom:32px;border-left:4px solid var(--groen)">
+    <p style="font-size:1.02rem;line-height:1.8;margin-bottom:12px">Zijn de dynamische stroomprijzen in je Home Assistant veel lager dan wat je leverancier rekent? Dan kijk je waarschijnlijk naar de kale beursprijs. Die is prima om de goedkoopste uren te vinden, maar niet om in euro's te rekenen.</p>
+    <p style="font-size:0.92rem;color:var(--grijs);margin:0">Je bouwt hier een prijssensor die kale beursprijs, opslag, energiebelasting en btw bij elkaar optelt. Dat kan via de EnergyZero-integratie, of met Nord Pool plus een paar <code>input_number</code>-helpers en een template-sensor. Daarna leg je de uitkomst naast de app of factuur van je eigen leverancier.</p>
+  </div>
+
+  <div class="highlight-box">
+    <strong>Eerlijk vooraf:</strong> ik heb zelf geen dynamisch contract. Ik laat daarom de methode zien, niet mijn eigen factuurvergelijking. De bedragen in de voorbeelden zijn invulwaarden, geen actuele tarieven. Controleer jouw cijfers altijd tegen je eigen contract. De sensor hieronder heb ik wel in mijn eigen Home Assistant gebouwd, met invulwaarden, en met de hand nagerekend: (0,11937 + 0,02 + 0,10) × 1,21 = 0,2896. De sensor gaf precies 0,2896 EUR/kWh.
+  </div>
+
+  <h2 id="te-laag">Waarom de kale beursprijs in Home Assistant te laag is</h2>
+  <p>De prijs die een integratie als Nord Pool toont, is de groothandelsprijs per kWh. Volgens de <a href="https://www.home-assistant.io/integrations/nordpool/" target="_blank" rel="noopener">Home Assistant-documentatie van Nord Pool</a> is dat alleen de basisprijs: btw en andere kosten zitten er niet in. Wat jij betaalt, ligt hoger. Daar komen per kWh nog de opslag van je leverancier, de energiebelasting en de btw bij. Hoe die opbouw precies werkt, lees je in <a href="dynamisch-contract.html">hoe een dynamisch energiecontract werkt</a>.</p>
+  <p>Voor Home Assistant heeft dat twee gevolgen:</p>
+  <ul>
+    <li><strong>Je energiedashboard rekent te lage kosten uit.</strong> Het vermenigvuldigt je verbruik met een prijs die niet de jouwe is.</li>
+    <li><strong>Vaste drempels gaan op het verkeerde moment af.</strong> Een automatisering die start "als de prijs onder een bepaald bedrag zakt" kijkt naar een getal dat niets zegt over jouw kosten.</li>
+  </ul>
+  <p>Opslag en energiebelasting zijn vaste bedragen per kWh. Is de marktprijs laag, dan maken ze dus een groter deel van je prijs uit. Zet je de twee sensoren na een paar dagen in één grafiek, dan zie je twee lijnen met dezelfde vorm: de all-in lijn ligt er steeds boven, en op de goedkoopste uren is het gat in verhouding het grootst.</p>
+  <img src="/ha-stroomprijs-geschiedenis-48u.png" alt="Geschiedenisgrafiek in Home Assistant over 48 uur, 23 tot 25 december: de Nord Pool-marktprijs als blauwe lijn tussen 0,01 en 0,16 EUR/kWh en de all-in prijs als gele lijn erboven tussen 0,16 en 0,34 EUR/kWh, met dezelfde vorm" style="width:100%;max-width:720px;height:auto;border-radius:12px;margin:16px auto;display:block;" loading="lazy">
+  <p style="font-size:0.85rem;color:var(--grijs);text-align:center;margin-top:-8px">Mijn twee sensoren over 48 uur rond kerst. In de nacht naar 24 december zakte de marktprijs tot ongeveer 1 cent, terwijl de all-in prijs rond de 16 cent bleef. Op dat moment kijkt een drempel op de kale prijs er dus vijftien keer naast.</p>
+
+  <h2 id="wat-nodig">Wat je nodig hebt (en wanneer dit niet de moeite is)</h2>
+  <ul>
+    <li>Een draaiende Home Assistant.</li>
+    <li>Een dynamisch stroomcontract, per uur of per kwartier afgerekend.</li>
+    <li>De opslag uit je contract, en of die inclusief of exclusief btw is opgegeven. Dat staat meestal in je tariefoverzicht.</li>
+    <li>Optioneel: je verbruik in Home Assistant, zodat het energiedashboard ook echt kosten kan uitrekenen. Hoe dat werkt, lees je in <a href="smarthome-p1-meter.html">P1-meter koppelen met Home Assistant</a>.</li>
+  </ul>
+  <p>Heb je nog geen P1-meter? De HomeWizard P1 Meter is de lezer die ik zelf gebruik en die lokaal met Home Assistant praat. Voor deze prijssensor heb je hem niet nodig, alleen voor de kostenkant van het dashboard.</p>
+  <p><a href="https://partner.homewizard.com/c/?si=18407&li=1795784&wi=419188" target="_blank" rel="noopener sponsored" style="display:inline-block;background:var(--groen);color:var(--navy);padding:10px 20px;border-radius:10px;font-weight:700;font-size:0.9rem;text-decoration:none">HomeWizard P1 Meter bekijken →</a><br><span style="font-size:0.75rem;color:var(--grijs)">Affiliate-link: we ontvangen mogelijk commissie, dat kost jou niets extra.</span></p>
+  <h3>Wanneer je dit juist niet nodig hebt</h3>
+  <ul>
+    <li><strong>Vast of variabel contract:</strong> stop hier. Vul in het energiedashboard gewoon je vaste prijs in.</li>
+    <li><strong>Je wilt alleen de goedkoopste uren vinden:</strong> dan volstaat de kale prijs. De goedkoopste uren blijven de goedkoopste uren, ook als je er opslag en belasting bij optelt.</li>
+    <li><strong>Je wilt kosten in euro's zien of werkt met vaste prijsdrempels:</strong> dan heb je de all-in prijs nodig. Lees verder.</li>
+  </ul>
+
+  <h2 id="energyzero">Optie 1: dynamische stroomprijzen via de EnergyZero-integratie</h2>
+  <p>De makkelijkste route. De officiële <a href="https://www.home-assistant.io/integrations/energyzero/" target="_blank" rel="noopener">EnergyZero-integratie</a> maakt twee groepen sensoren aan:</p>
+  <ul>
+    <li><strong>Marktprijs-sensoren</strong>, zoals de huidige, de volgende en de gemiddelde marktprijs. Volgens de documentatie is die marktprijs al inclusief btw, maar zonder energiebelasting en inkoopkosten.</li>
+    <li><strong>All-in sensoren</strong>, zoals de huidige en de volgende all-in prijs. Die rekenen met de tarieven van EnergyZero, inclusief btw.</li>
+  </ul>
+  <p>In de opties van de integratie kies je het prijsinterval: per uur (de standaard) of per kwartier. De integratie haalt elke 10 minuten nieuwe gegevens op. Wil je prijzen voor een hele periode in een automatisering gebruiken, dan is er de actie <a href="https://www.home-assistant.io/actions/energyzero.get_energy_prices/" target="_blank" rel="noopener"><code>energyzero.get_energy_prices</code></a>, waarbij je kiest tussen marktprijs of all-in, en met of zonder btw.</p>
+  <p>Je hoeft geen klant van EnergyZero te zijn en je hebt geen account nodig. Bij het toevoegen vraagt de integratie alleen om een bevestiging.</p>
+  <div class="warning-box">
+    <strong>Belangrijk:</strong> de all-in prijs is de prijs van EnergyZero. Zit je bij een andere leverancier, dan is dat niet jouw prijs. Volgens de documentatie werken ook een paar andere leveranciers met de tarieven van EnergyZero, zoals ANWB Energie en Mijndomein Energie. Ook dan: leg de all-in prijs eerst naast je eigen app voordat je erop vertrouwt. Bij elke andere leverancier gebruik je alleen de marktprijs-sensor, als basis voor optie 2.
+  </div>
+  <img src="/ha-energyzero-sensoren.png" alt="EnergyZero-integratie in Home Assistant met de sensoren voor huidige, gemiddelde, minimale en maximale marktprijs en all-in prijs" style="width:100%;max-width:720px;height:auto;border-radius:12px;margin:16px auto;display:block;" loading="lazy">
+
+  <h2 id="nordpool-template">Optie 2: dynamische stroomprijzen via Nord Pool en een eigen all-in sensor</h2>
+  <p>Zit je niet bij EnergyZero, dan bouw je de all-in prijs zelf. Je hebt een sensor met de marktprijs nodig. Dat kan de Nord Pool-integratie zijn of de marktprijs-sensor van EnergyZero. Daarbovenop zet je een template-sensor die opslag, energiebelasting en btw optelt.</p>
+  <p>De Nord Pool-integratie werkt volgens de documentatie nu met uurprijzen. Zodra de markt overstapt op kwartieren, schakelt de integratie vanzelf mee. In het YAML-voorbeeld van de documentatie heet de Nederlandse sensor <code>sensor.nord_pool_nl_current_price</code>. Kijk bij jou in <em>Ontwikkelhulpmiddelen → Statussen</em> hoe hij precies heet, want oudere community-versies van deze integratie gebruikten andere namen.</p>
+  <div class="highlight-box">
+    <strong>Twee dingen waar ik zelf over struikelde:</strong>
+    <ul>
+      <li><strong>Valuta:</strong> bij het instellen van Nord Pool staat de valuta standaard op SEK. Zet hem op EUR, anders rekent je sensor in Zweedse kronen.</li>
+      <li><strong>Nederlandse entity-naam:</strong> staat je Home Assistant in het Nederlands, dan krijgt de sensor een naam die eindigt op <code>_huidige_prijs</code> in plaats van <code>_current_price</code>. Hernoem hem in de entiteitsinstellingen, of pas de naam in de YAML hieronder aan.</li>
+    </ul>
+  </div>
+
+  <h3>Helpers aanmaken voor opslag, energiebelasting en btw</h3>
+  <p>Zet de bedragen niet vast in je YAML. Maak er drie helpers voor, dan is een tariefwijziging op 1 januari een kwestie van een getal aanpassen. Ga naar <em>Instellingen → Apparaten en diensten → Helpers</em>, kies <em>Helper aanmaken</em> en kies het type voor een getal (<code>input_number</code>):</p>
+  <table class="comparison-table">
+    <tr><th>Helper</th><th>Eenheid</th><th>Waar haal je het getal vandaan?</th></tr>
+    <tr><td><code>input_number.stroom_opslag</code></td><td>EUR/kWh</td><td>Je contract of tariefoverzicht</td></tr>
+    <tr><td><code>input_number.stroom_energiebelasting</code></td><td>EUR/kWh</td><td>De tabel van de Belastingdienst voor het lopende jaar</td></tr>
+    <tr><td><code>input_number.stroom_btw</code></td><td>%</td><td>Het btw-tarief op energie, zie je factuur</td></tr>
+  </table>
+  <p>Zet de stapgrootte op 0,0001, zodat je vier decimalen kunt invullen, en kies bij de weergave een invoerveld in plaats van een schuifregelaar. Met een schuifje kom je nooit precies op 0,1016 uit. Een bereik van 0 tot 1 is genoeg voor de twee bedragen in EUR/kWh, en 0 tot 100 voor de btw. Ik noem hier bewust geen bedragen: de energiebelasting stelt de overheid elk jaar opnieuw vast, en de opslag verschilt per leverancier. Vul je eigen cijfers in en noteer erbij of ze inclusief of exclusief btw zijn.</p>
+  <img src="/ha-helpers-stroomprijs.png" alt="Helpersoverzicht in Home Assistant met input_number.stroom_btw, input_number.stroom_energiebelasting en input_number.stroom_opslag als numerieke invoer" style="width:100%;max-width:720px;height:auto;border-radius:12px;margin:16px auto;display:block;" loading="lazy">
+
+  <h3>De template-sensor in YAML</h3>
+  <p>De formule in gewone woorden, als je opslag en energiebelasting exclusief btw zijn:</p>
+  <div class="highlight-box"><strong>all-in prijs = (marktprijs + opslag + energiebelasting) × (1 + btw / 100)</strong></div>
+  <p>Twee dingen voordat je de code kopieert:</p>
+  <ul>
+    <li><strong>De <code>availability</code>-regel</strong> zorgt ervoor dat de sensor "niet beschikbaar" wordt als de marktprijs even wegvalt. Zonder die regel rekent hij met 0 en krijg je een gat of een rare dip in je grafiek. Bij mij getest: met Nord Pool uitgeschakeld ging de sensor naar "niet beschikbaar" in plaats van terug te vallen op 0, en na het aanzetten kwam hij direct terug met de goede waarde.</li>
+    <li><strong>Is je opslag al inclusief btw opgegeven</strong>, dan hoort die buiten de btw-vermenigvuldiging. Tel hem dan pas na de btw op.</li>
+  </ul>
+  <p>Zet dit in je <code>configuration.yaml</code> (of in een apart templatebestand als je dat gebruikt) en herlaad daarna de templates via <em>Ontwikkelhulpmiddelen → YAML → Template-entiteiten</em>. Een herstart is niet nodig. Heb je al een <code>template:</code>-blok, zet de sensor daar dan onder; een tweede <code>template:</code>-regel in hetzelfde bestand geeft een fout.</p>
+<pre style="background:#0B1628;color:#E8EDF2;border-radius:12px;padding:16px 18px;overflow-x:auto;font-size:0.82rem;line-height:1.6;margin:16px 0"><code>template:
+  - sensor:
+      - name: "Stroomprijs all-in"
+        unique_id: stroomprijs_all_in
+        unit_of_measurement: "EUR/kWh"
+        state_class: measurement
+        availability: "{{ has_value('sensor.nord_pool_nl_current_price') }}"
+        state: &gt;
+          {% set markt = states('sensor.nord_pool_nl_current_price') | float(0) %}
+          {% set opslag = states('input_number.stroom_opslag') | float(0) %}
+          {% set eb = states('input_number.stroom_energiebelasting') | float(0) %}
+          {% set btw = states('input_number.stroom_btw') | float(0) %}
+          {{ ((markt + opslag + eb) * (1 + btw / 100)) | round(4) }}</code></pre>
+  <p><strong>Gebruik je de marktprijs van EnergyZero als basis?</strong> Die is al inclusief btw. Vervang dan de naam van de marktprijs-sensor en de laatste regel, zodat alleen opslag en energiebelasting nog btw krijgen:</p>
+<pre style="background:#0B1628;color:#E8EDF2;border-radius:12px;padding:16px 18px;overflow-x:auto;font-size:0.82rem;line-height:1.6;margin:16px 0"><code>          {{ (markt + (opslag + eb) * (1 + btw / 100)) | round(4) }}</code></pre>
+  <p><strong>Waarom die tweede regel ertoe doet.</strong> Een voorbeeld met fictieve, ronde cijfers (geen actuele tarieven): marktprijs van EnergyZero 0,10 (al inclusief btw), opslag 0,02, energiebelasting 0,10, btw 21%, alles in EUR/kWh.</p>
+  <table class="comparison-table">
+    <tr><th>Rekenwijze</th><th>Uitkomst</th></tr>
+    <tr><td>Fout: (0,10 + 0,02 + 0,10) × 1,21, de btw zit er dan twee keer in</td><td>0,2662</td></tr>
+    <tr><td>Goed: 0,10 + (0,02 + 0,10) × 1,21</td><td>0,2452</td></tr>
+  </table>
+  <p>Ruim 2 cent per kWh verschil, elk uur weer. Dat valt in een grafiek nauwelijks op, maar het schuift elke prijsdrempel in je automatiseringen op. Neem ook geen btw-percentage over uit de voorbeelden in de Home Assistant-documentatie; gebruik je eigen contract.</p>
+  <img src="/ha-stroomprijs-all-in-status.png" alt="Ontwikkelhulpmiddelen in Home Assistant met sensor.stroomprijs_all_in op 0.2941 EUR/kWh en de attributen state_class measurement en unit_of_measurement EUR/kWh" style="width:100%;max-width:720px;height:auto;border-radius:12px;margin:16px auto;display:block;" loading="lazy">
+  <p style="font-size:0.85rem;color:var(--grijs);text-align:center;margin-top:-8px">De all-in sensor bij mij, met invulwaarden voor opslag en energiebelasting. De waarde verschuift elk uur mee met de marktprijs.</p>
+
+  <h3>Wat er níet in de kWh-prijs hoort</h3>
+  <p>Je energierekening bevat ook vaste bedragen: vaste leveringskosten, netbeheerkosten en de vermindering energiebelasting. Dat zijn bedragen per maand of per jaar, niet per kWh. Tel je ze bij je kWh-prijs op, dan wordt je sensor juist te hoog. Laat ze dus buiten deze sensor.</p>
+
+  <h2 id="controleren">All-in prijs controleren tegen je leveranciersapp (48 uur)</h2>
+  <p>Een sensor die er logisch uitziet, kan er toch een paar cent naast zitten. Controleer hem daarom één keer goed:</p>
+  <ol>
+    <li>Laat de sensor minimaal 48 uur lopen.</li>
+    <li>Kies een stuk of zes uren (of kwartieren) verspreid over die twee dagen: een paar dure, een paar goedkope.</li>
+    <li>Noteer per moment de waarde van je sensor en de prijs die de app van je leverancier voor dat moment toont.</li>
+    <li>Kijk naar het verschil en gebruik het lijstje hieronder.</li>
+  </ol>
+  <table class="comparison-table">
+    <tr><th>Wat zie je?</th><th>Wat is er waarschijnlijk aan de hand?</th></tr>
+    <tr><td>Een paar tienden van een cent, soms hoger en soms lager</td><td>Afronding. Klaar.</td></tr>
+    <tr><td>Elk moment precies hetzelfde bedrag te hoog of te laag</td><td>Een post vergeten of dubbel geteld: opslag of energiebelasting.</td></tr>
+    <tr><td>Het verschil wordt groter naarmate de prijs hoger is</td><td>Een btw-fout. Vaak is een opslag inclusief btw nog een keer met btw vermenigvuldigd, of krijgt een marktprijs die al btw bevat er nog een keer btw bij.</td></tr>
+    <tr><td>Alleen bepaalde kwartieren binnen een uur wijken af</td><td>Je rekent met uurprijzen terwijl je leverancier per kwartier afrekent, of andersom.</td></tr>
+  </table>
+  <p>Zoals gezegd heb ik zelf geen dynamisch contract, dus deze controle kan ik niet voor je voordoen met mijn eigen app. Het lijstje hierboven is de manier waarop je de fout vindt als er een verschil is.</p>
+
+  <h2 id="gebruiken">De sensor gebruiken in je energiedashboard en automatiseringen</h2>
+  <h3>Energiedashboard</h3>
+  <p>Open de instellingen van het energiedashboard en klik op je elektriciteitsnet. In Home Assistant 2026.12 is dat een aparte pagina, <em>Elektriciteitsnet</em>. Kies in het keuzemenu <em>Kosten bijhouden</em> de optie <em>Gebruik een entiteit met de actuele prijs</em> (in het Engels: <em>Use an entity with current price</em>), selecteer bij <em>Entiteit met de actuele prijs</em> je sensor <em>Stroomprijs all-in</em> en klik op <em>Opslaan</em>. Ga er niet van uit dat dagen van vóór die wijziging opnieuw worden doorgerekend. Kijk na een paar dagen of de kosten in het dashboard ongeveer overeenkomen met je leveranciersapp.</p>
+  <img src="/ha-energiedashboard-actuele-prijs.png" alt="Pagina Elektriciteitsnet in de energie-instellingen van Home Assistant met Kosten bijhouden op Gebruik een entiteit met de actuele prijs en de sensor Stroomprijs all-in gekozen" style="width:100%;max-width:480px;height:auto;border-radius:12px;margin:16px auto;display:block;" loading="lazy">
+  <p><strong>En teruglevering?</strong> Per 1 januari 2027 stopt de salderingsregeling (zie <a href="saldering-2027.html">saldering stopt per 1 januari 2027</a>). Wat je dan voor teruggeleverde stroom krijgt, staat in je contract. Over teruglevering betaal je geen energiebelasting, dus die vergoeding is niet hetzelfde als je all-in leveringsprijs. Gebruik voor teruglevering daarom niet dezelfde sensor.</p>
+
+  <h3>Automatiseringen: drempels opnieuw kiezen</h3>
+  <p>Stap je over van de kale naar de all-in prijs, dan schuiven alle bedragen omhoog. Een drempel die je ooit op de kale prijs hebt gekozen, betekent op de all-in prijs iets heel anders. Kies absolute drempels dus opnieuw.</p>
+  <p>Werk je met relatieve triggers, zoals "start in het goedkoopste blok van de dag", dan maakt het niet uit welke sensor je gebruikt. Hoe je zo'n automatisering bouwt, staat stap voor stap in <a href="wasmachine-dynamisch-tarief.html">wasmachine op dynamisch tarief draaien</a> en in <a href="kwartierprijzen-slimme-stekker.html">kwartierprijzen gebruiken met een slimme stekker</a>. En wie wil weten wat een thuisbatterij met zijn eigen tarief zou doen, kan dezelfde sensor gebruiken om een <a href="thuisbatterij-simuleren-home-assistant.html">thuisbatterij te simuleren met je eigen tarief</a>.</p>
+
+  <h2 id="fouten">5 veelgemaakte fouten bij een all-in prijssensor</h2>
+  <ol>
+    <li><strong>Een btw- of belastingcijfer uit een oud voorbeeld overnemen.</strong> Tarieven veranderen elk jaar. Gebruik je eigen contract en de Belastingdienst.</li>
+    <li><strong>Twee keer btw rekenen.</strong> Een opslag die al inclusief btw is, of de marktprijs van EnergyZero die al btw bevat, krijgt er dan nog een keer btw bij.</li>
+    <li><strong>Vaste maandkosten in de kWh-prijs stoppen.</strong> Je sensor wordt dan te hoog.</li>
+    <li><strong>De all-in sensor van EnergyZero gebruiken bij een andere leverancier.</strong> Die rekent met tarieven die niet de jouwe zijn.</li>
+    <li><strong>Het verkeerde interval kiezen.</strong> Uurprijzen terwijl je leverancier per kwartier afrekent, of andersom.</li>
+  </ol>
+
+  <h2 id="faq">Veelgestelde vragen</h2>
+  <h3>Wat is het verschil tussen de marktprijs- en de all-in-sensor in Home Assistant?</h3>
+  <p>De marktprijs is de groothandelsprijs per kWh. De all-in prijs telt daar de opslag van je leverancier, energiebelasting en btw bij op, en ligt dus vrijwel altijd hoger. Voor kosten in je energiedashboard en voor vaste prijsdrempels in automatiseringen heb je de all-in prijs nodig.</p>
+  <h3>Kan ik de EnergyZero-integratie gebruiken als ik bij een andere leverancier zit?</h3>
+  <p>Ja, maar gebruik dan alleen de marktprijs-sensor. De all-in sensoren rekenen met de tarieven van EnergyZero en kloppen niet automatisch voor jouw contract. Neem de marktprijs als basis voor een eigen template-sensor, en let op: die marktprijs is volgens de documentatie al inclusief btw.</p>
+  <h3>Waarom klopt de prijs van de Nord Pool-integratie niet met mijn energierekening?</h3>
+  <p>Omdat die integratie volgens de Home Assistant-documentatie alleen de basisprijs toont, zonder btw en zonder andere kosten. Dat is geen fout van de integratie. De opslag van je leverancier, de energiebelasting en de btw tel je zelf op met een template-sensor.</p>
+  <h3>Hoe pas ik mijn opslag of energiebelasting aan zonder YAML te bewerken?</h3>
+  <p>Zet die bedragen in input_number-helpers en laat je template-sensor naar die helpers verwijzen. Verandert je tarief, bijvoorbeeld per 1 januari, dan pas je alleen een getal aan in de helper. De YAML blijft hetzelfde.</p>
+  <h3>Rekent mijn leverancier per uur of per kwartier af, en wat stel ik in?</h3>
+  <p>Dat staat in je contract of in de app van je leverancier. Stel in Home Assistant hetzelfde interval in. Bij EnergyZero kies je dat in de opties van de integratie. Volgens de documentatie werkt de Nord Pool-integratie nu per uur en stapt hij vanzelf over op kwartieren zodra de markt dat doet.</p>
+  <h3>Werkt de all-in formule ook bij negatieve stroomprijzen?</h3>
+  <p>Ja, de formule rekent gewoon door. Een negatieve marktprijs plus opslag en energiebelasting kan nog steeds een positieve all-in prijs opleveren. Hoe jouw leverancier de btw berekent op een uur met een negatieve prijs, kan verschillen. Leg zo'n uur daarom even naast je app.</p>
+
+  <h2>Bronnen</h2>
+  <ul>
+    <li><a href="https://www.home-assistant.io/integrations/nordpool/" target="_blank" rel="noopener">Home Assistant: Nord Pool-integratie</a></li>
+    <li><a href="https://www.home-assistant.io/integrations/energyzero/" target="_blank" rel="noopener">Home Assistant: EnergyZero-integratie</a></li>
+    <li><a href="https://www.home-assistant.io/actions/energyzero.get_energy_prices/" target="_blank" rel="noopener">Home Assistant: actie energyzero.get_energy_prices</a></li>
+    <li><a href="https://www.home-assistant.io/integrations/template/" target="_blank" rel="noopener">Home Assistant: template-integratie</a></li>
+  </ul>
+  <p style="font-size:0.85rem;color:var(--grijs)">Documentatie geraadpleegd op 23 december 2026. Instelschermen veranderen per Home Assistant-versie.</p>
+
+</div>
+
+<div style="background:#F4F7F2;padding:40px 24px 0">
+  <div style="max-width:800px;margin:0 auto">
+    <h3 style="font-family:'Outfit',sans-serif;font-weight:800;font-size:1.05rem;margin-bottom:16px;color:#0B1628">Meer over energie sturen met Home Assistant</h3>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;padding-bottom:40px">
+      <a href="smarthome-p1-meter.html" style="display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid #E8EDF2;border-radius:99px;padding:8px 16px;text-decoration:none;color:#0B1628;font-size:0.88rem;font-weight:600">📡 P1-meter + Home Assistant</a>
+      <a href="homeassistant-energie-besparen.html" style="display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid #E8EDF2;border-radius:99px;padding:8px 16px;text-decoration:none;color:#0B1628;font-size:0.88rem;font-weight:600">🏠 Energie besparen met Home Assistant</a>
+      <a href="kwartierprijzen-slimme-stekker.html" style="display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid #E8EDF2;border-radius:99px;padding:8px 16px;text-decoration:none;color:#0B1628;font-size:0.88rem;font-weight:600">🔌 Kwartierprijzen & slimme stekker</a>
+      <a href="dynamisch-contract.html" style="display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid #E8EDF2;border-radius:99px;padding:8px 16px;text-decoration:none;color:#0B1628;font-size:0.88rem;font-weight:600">⚡ Dynamisch contract</a>
+    </div>
+  </div>
+</div>
+<div style="background:#F4F7F2;padding:0 24px 48px">
+  <div style="max-width:800px;margin:0 auto">
+    <p style="font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:#00D17A;margin-bottom:8px">Volgende stap</p>
+    <h2 style="font-family:'Outfit',sans-serif;font-weight:800;font-size:1.4rem;margin-bottom:20px;color:#0B1628">Prijssensor staat? Laat je wasmachine er dan op starten</h2>
+    <div style="background:#fff;border-radius:16px;padding:24px;box-shadow:0 4px 24px rgba(0,0,0,0.08)">
+      <p style="font-size:0.9rem;color:#6B7280;line-height:1.6;margin-bottom:16px">Een stappenplan om je wasmachine en vaatwasser automatisch op de goedkoopste uren te laten draaien, met de veiligheidscheck die je eerst doet. Nog geen dynamisch contract? Lees dan eerst <a href="dynamisch-contract.html" style="color:#00D17A;font-weight:600">voor wie een dynamisch contract loont</a>.</p>
+      <a href="wasmachine-dynamisch-tarief.html" style="display:inline-block;background:#00D17A;color:#0B1628;padding:10px 18px;border-radius:9px;font-weight:700;font-size:0.88rem;text-decoration:none">Naar het stappenplan →</a>
+    </div>
+    <p style="font-size:0.85rem;color:#6B7280;margin-top:16px">Meer automatiseringen voor je energieverbruik: <a href="homeassistant-energie-besparen.html" style="color:#00D17A;font-weight:600">energie besparen met Home Assistant</a>.</p>
+  </div>
+</div>
+<div style="background:#F4F7F2;padding:0 24px 40px">
+  <div style="max-width:800px;margin:0 auto;background:#fff;border-radius:12px;padding:16px 20px;font-size:0.82rem;color:#6B7280;line-height:1.6">
+    <strong>Disclaimer:</strong> StekkerSlim.nl ontvangt mogelijk affiliate commissies bij aankoop via links, maar dit beïnvloedt onze adviezen nooit.
+  </div>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand"><a href="/" class="logo" style="color:var(--wit);"><div class="logo-icon">⚡</div>Stekker<span>Slim</span></a><p>Eerlijke energietips voor Nederlandse gezinnen.</p></div>
+      <div class="footer-col"><h4>Calculators</h4><ul><li><a href="calculator-zonnepanelen.html">Zonnepanelen</a></li><li><a href="calculator-energiekosten.html">Energiekosten</a></li><li><a href="calculator-laadpaal.html">Laadpaal thuis</a></li><li><a href="calculator-warmtepomp.html">Warmtepomp</a></li><li><a href="energiebespaar-calculator.html">Energiebespaar calculator</a></li></ul></div>
+      <div class="footer-col"><h4>Artikelen</h4><ul><li><a href="dynamisch-contract.html">Dynamisch contract</a></li><li><a href="saldering-2027.html">Saldering 2027</a></li></ul></div>
+      <div class="footer-col"><h4>StekkerSlim</h4><ul><li><a href="over-ons.html">Over ons</a></li><li><a href="privacy.html">Privacy</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 StekkerSlim.nl</span><a href="privacy.html">Privacy & Disclaimer</a></div>
+  </div>
+</footer>
+<script>
+var _SP=[{"url": "dynamische-stroomprijzen-home-assistant.html", "title": "Dynamische stroomprijzen in Home Assistant", "desc": "All-in prijssensor met opslag, energiebelasting en btw", "tags": "dynamisch contract home assistant energyzero nord pool stroomprijs all-in template sensor"}, {"url": "calculator-zonnepanelen.html", "title": "Zonnepanelen calculator", "desc": "Bereken terugverdientijd en opbrengst zonnepanelen", "tags": "zonnepanelen berekenen terugverdientijd opbrengst panelen"}, {"url": "calculator-thuisbatterij.html", "title": "Thuisbatterij calculator", "desc": "Is een thuisbatterij rendabel voor jou?", "tags": "thuisbatterij batterij berekenen rendabel terugverdientijd"}, {"url": "calculator-energiekosten.html", "title": "Energiekosten calculator", "desc": "Bereken jouw jaarlijkse energierekening", "tags": "energiekosten rekening stroom gas berekenen"}, {"url": "calculator-laadpaal.html", "title": "Laadpaal calculator", "desc": "Wat kost thuis laden van je EV?", "tags": "laadpaal laden elektrisch rijden EV auto stroom"}, {"url": "calculator-warmtepomp.html", "title": "Warmtepomp calculator", "desc": "Gas vs warmtepomp vergelijken", "tags": "warmtepomp gas ketel besparen vergelijken"}, {"url": "energiebespaar-calculator.html", "title": "Energiebespaar calculator", "desc": "Wat kun je besparen met slimme apparaten?", "tags": "energiebespaar besparen slimme stekker thermostaat P1 meter Home Assistant"}, {"url": "thuisbatterij-top5-2026.html", "title": "Beste thuisbatterij 2026 — top 5", "desc": "HomeWizard, Zendure, Marstek vergeleken", "tags": "thuisbatterij plug-in HomeWizard Zendure Marstek Indevolt batterij vergelijken"}, {"url": "loont-plug-in-thuisbatterij-2026.html", "title": "Loont een plug-in thuisbatterij in 2026?", "desc": "Complete beslisgids: rekensom, modellen, wanneer niet kopen", "tags": "thuisbatterij plug-in loont rendabel plug-and-play beslisvolgorde saldering 2027"}, {"url": "wanneer-thuisbatterij-niet-slim.html", "title": "Wanneer is een thuisbatterij niet slim?", "desc": "Eerlijk advies over wanneer je geen batterij moet kopen", "tags": "thuisbatterij nadelen niet slim advies"}, {"url": "saldering-2027.html", "title": "Saldering stopt 2027", "desc": "Wat verandert er voor je zonnepanelen na 2027?", "tags": "saldering 2027 stoppen zonnepanelen terugleverkosten wijziging wet"}, {"url": "terugleverkosten.html", "title": "Terugleverkosten", "desc": "Wat zijn terugleverkosten en wie rekent ze?", "tags": "terugleverkosten saldering terugleveren zonnepanelen kosten leverancier"}, {"url": "terugverdientijd-zonnepanelen-2026.html", "title": "Terugverdientijd zonnepanelen 2026", "desc": "Wanneer verdienen panelen zichzelf terug?", "tags": "zonnepanelen terugverdientijd 2026 berekenen rendabel"}, {"url": "dynamisch-contract.html", "title": "Dynamisch energiecontract", "desc": "Voordelen en nadelen dynamisch contract", "tags": "dynamisch contract energie tarief variabel uurprijs Frank Tibber"}, {"url": "dynamisch-contract-zonnepanelen-thuisbatterij.html", "title": "Dynamisch contract + zonnepanelen + batterij", "desc": "Loont de combinatie?", "tags": "dynamisch contract zonnepanelen thuisbatterij combinatie"}, {"url": "energiecontract-vergelijken-2026.html", "title": "Energiecontract vergelijken 2026", "desc": "Beste energieleverancier vinden", "tags": "energiecontract vergelijken leverancier stroom gas 2026"}, {"url": "smarthome-p1-meter.html", "title": "P1 meter + Home Assistant", "desc": "P1 meter koppelen aan Home Assistant", "tags": "P1 meter Home Assistant slimme meter koppelen energie meten"}, {"url": "homeassistant-energie-besparen.html", "title": "Home Assistant energie besparen", "desc": "Automatiseer je energieverbruik", "tags": "Home Assistant energie besparen automatisering YAML integratie"}, {"url": "smarthome-producten.html", "title": "Smarthome producten", "desc": "Alle slimme energie-apparaten", "tags": "smarthome producten slimme stekker thermostaat P1 meter Zigbee WiFi Matter"}, {"url": "smarthome-uitleg.html", "title": "Smarthome uitleg", "desc": "Wat is een smarthome en hoe begin je?", "tags": "smarthome uitleg beginnen hub Zigbee WiFi Matter protocol"}, {"url": "slimme-stekkers.html", "title": "Slimme stekkers uitgelegd", "desc": "Hoe werken slimme stekkers?", "tags": "slimme stekker Zigbee WiFi Matter energiemeting schakelaar"}, {"url": "beste-slimme-stekker-2026.html", "title": "Beste slimme stekker 2026", "desc": "Top 5 slimme stekkers vergeleken", "tags": "slimme stekker 2026 beste vergelijken Sonoff Tapo HomeWizard Zigbee Matter"}, {"url": "smart-lampen.html", "title": "Slimme lampen", "desc": "Beste slimme lampen en bollen", "tags": "slimme lamp LED Zigbee WiFi Matter Philips Hue WiZ Tapo"}, {"url": "slimme-thermostaat-installeren.html", "title": "Slimme thermostaat installeren", "desc": "Tado, Nest en andere thermostaten", "tags": "thermostaat slimme thermostaat Tado Nest installeren OpenTherm radiatorknop TRV"}, {"url": "homewizard-energy-display-review.html", "title": "HomeWizard Energy Display review", "desc": "Eerlijk getest: unboxing en installatie", "tags": "HomeWizard Energy Display review test unboxing P1 meter display"}, {"url": "homewizard-energy-display-deel2.html", "title": "HomeWizard Energy Display eindoordeel", "desc": "Na 2 weken eerlijk eindoordeel", "tags": "HomeWizard Energy Display eindoordeel review Home Assistant koppeling"}, {"url": "plug-in-batterij-laden.html", "title": "Plug-in batterij slim laden", "desc": "Wanneer en hoe laad je een thuisbatterij?", "tags": "thuisbatterij laden zonnepanelen slim opladen strategie"}, {"url": "blog.html", "title": "Blog — alle artikelen", "desc": "Alle artikelen van StekkerSlim", "tags": "blog artikelen energie smarthome"}, {"url": "vragen.html", "title": "Stel een vraag", "desc": "Stuur je energievraag in", "tags": "vraag contact hulp advies"}, {"url": "over-ons.html", "title": "Over StekkerSlim", "desc": "Wie is StekkerSlim?", "tags": "over ons Remy StekkerSlim"}, {"url": "sluipverbruik-meten-oplossen.html", "title": "Sluipverbruik meten en oplossen", "desc": "Spoor verborgen stroomvreters op in huis", "tags": "sluipverbruik standby stroomvreters meten opsporen P1 meter energiemeter verbruik"}, {"url": "thuisbatterij-simuleren-home-assistant.html", "title": "Thuisbatterij simuleren in Home Assistant", "desc": "Test met battery_sim op je eigen P1-data", "tags": "Home Assistant thuisbatterij simuleren battery_sim HACS P1 data testen gratis"}, {"url": "tapo-p115-p410m-review.html", "title": "Tapo P115 vs P410M review", "desc": "Twee slimme stekkers van Tapo getest", "tags": "Tapo P115 P410M slimme stekker review test energiemeting"}, {"url": "tapo-p115-p410m-eindoordeel.html", "title": "Tapo P115 vs P410M eindoordeel", "desc": "Welke Tapo-stekker moet je kopen?", "tags": "Tapo P115 P410M eindoordeel vergelijking slimme stekker kopen"}, {"url": "zigbee2mqtt-apparaten-offline.html", "title": "Zigbee2MQTT apparaten offline", "desc": "Zigbee2MQTT offline? Controleer eerst MQTT", "tags": "Zigbee2MQTT offline MQTT broker Home Assistant storing apparaten unavailable"}];
+var _icons={"calculator":"🧮","smarthome":"🏠","home":"🏠","blog":"📝","thuis":"🔋","slimme":"⚡","beste":"⚡","plug":"🔌","warm":"🌡️","dynamisch":"📈","energie":"💡","saldering":"☀️","terug":"☀️","zonn":"☀️","vragen":"❓","over":"👤","privacy":"🔒"};
+function _icon(u){for(var k in _icons){if(u.indexOf(k)>-1)return _icons[k];}return "📄";}
+function _hl(t,q){if(!q)return t;var r=new RegExp('('+q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi');return t.replace(r,'<mark>$1</mark>');}
+function navSearchToggle(){
+  var box=document.getElementById('navSearchBox');
+  var ov=document.getElementById('navSearchOverlay');
+  var btn=document.getElementById('navSearchBtn');
+  var open=!box.classList.contains('open');
+  box.classList.toggle('open',open);
+  ov.classList.toggle('open',open);
+  btn.classList.toggle('open',open);
+  if(open)setTimeout(function(){document.getElementById('navSearchInput').focus();},50);
+}
+function navSearchClose(){
+  document.getElementById('navSearchBox').classList.remove('open');
+  document.getElementById('navSearchOverlay').classList.remove('open');
+  document.getElementById('navSearchBtn').classList.remove('open');
+  navSearchReset();
+}
+function navSearchReset(){
+  var inp=document.getElementById('navSearchInput');
+  inp.value='';
+  document.getElementById('navSearchClear').classList.remove('show');
+  document.getElementById('navSearchResults').innerHTML='<div class="nav-search-hint">Typ een onderwerp — bijv. <em>saldering</em>, <em>Zigbee</em>, <em>thuisbatterij</em></div>';
+}
+function navSearchQuery(q){
+  var clear=document.getElementById('navSearchClear');
+  var res=document.getElementById('navSearchResults');
+  clear.classList.toggle('show',q.length>0);
+  if(q.length<2){res.innerHTML='<div class="nav-search-hint">Typ een onderwerp — bijv. <em>saldering</em>, <em>Zigbee</em>, <em>thuisbatterij</em></div>';return;}
+  var words=q.toLowerCase().split(/\s+/).filter(Boolean);
+  var hits=_SP.map(function(p){
+    var haystack=(p.title+' '+p.desc+' '+p.tags).toLowerCase();
+    var score=words.reduce(function(s,w){
+      if(p.title.toLowerCase().indexOf(w)>-1)return s+3;
+      if(p.desc.toLowerCase().indexOf(w)>-1)return s+2;
+      if(p.tags.toLowerCase().indexOf(w)>-1)return s+1;
+      return s;
+    },0);
+    return {p:p,score:score};
+  }).filter(function(x){return x.score>0;}).sort(function(a,b){return b.score-a.score;}).slice(0,8);
+  if(!hits.length){res.innerHTML='<div class="nav-search-hint">Geen resultaten voor <em>'+q+'</em> — probeer een ander woord</div>';return;}
+  res.innerHTML=hits.map(function(x){
+    var p=x.p;
+    return '<a href="'+p.url+'" class="nav-search-result" onclick="navSearchClose()"><span class="nsr-icon">'+_icon(p.url)+'</span><span class="nsr-content"><div class="nsr-title">'+_hl(p.title,q)+'</div><div class="nsr-desc">'+p.desc+'</div></span></a>';
+  }).join('');
+}
+function navSearchKey(e){
+  if(e.key==='Escape')navSearchClose();
+  if(e.key==='Enter'){var first=document.querySelector('.nav-search-result');if(first){window.location=first.href;navSearchClose();}}
+}
+document.addEventListener('keydown',function(e){if((e.ctrlKey||e.metaKey)&&e.key==='k'){e.preventDefault();navSearchToggle();}});
+document.addEventListener("click",function(e){var b=document.getElementById("navSearchBox");var w=document.getElementById("navSearchWrap");if(b&&b.classList.contains("open")&&!b.contains(e.target)&&!w.contains(e.target)){navSearchClose();}});
+</script>
+<script>(function(){document.querySelectorAll(".nav-dropdown").forEach(function(dd){var t,m=dd.querySelector(".nav-dropdown-menu");if(!m)return;dd.addEventListener("mouseenter",function(){clearTimeout(t);m.style.display="block";});dd.addEventListener("mouseleave",function(){t=setTimeout(function(){m.style.display="";},200);});m.addEventListener("mouseenter",function(){clearTimeout(t);});m.addEventListener("mouseleave",function(){t=setTimeout(function(){m.style.display="";},200);});});})();</script>
+<script>
+function toggleMenu(){document.getElementById('mobileMenu').classList.toggle('open')}
+function closeMenu(){document.getElementById('mobileMenu').classList.remove('open')}
+document.addEventListener('click',function(e){const m=document.getElementById('mobileMenu');const h=document.getElementById('hamburger');if(m&&h&&m.classList.contains('open')&&!m.contains(e.target)&&!h.contains(e.target))m.classList.remove('open')})
+</script>
+
+<div class="sticky-cta" id="stickyCta">
+  <div class="sticky-cta-inner">
+    <div class="sticky-cta-txt">Prijssensor gebouwd? Laat je apparaten erop draaien<small>Stappenplan voor wasmachine en vaatwasser</small></div>
+    <div style="display:flex;align-items:center;gap:10px">
+      <a href="wasmachine-dynamisch-tarief.html" class="scta-btn">Naar het stappenplan →</a>
+      <button class="sticky-close" onclick="document.getElementById('stickyCta').classList.remove('show');window._sctaOff=1" aria-label="Sluiten">✕</button>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('stickyCta');
+  window.addEventListener('scroll',function(){
+    if(window._sctaOff)return;
+    var pct=window.scrollY/(document.body.scrollHeight-window.innerHeight);
+    el.classList.toggle('show',pct>0.35&&pct<0.92);
+  },{passive:true});
+})();
+</script>
+<script>(function(){var m=Math.round((new Date('2027-01-01')-new Date())/2.628e9);if(m<1)return;var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null,false);var n;while(n=w.nextNode()){if(/~\d+\s*maanden/.test(n.nodeValue))n.nodeValue=n.nodeValue.replace(/~\d+\s*maanden/g,'~'+m+' maanden');}})();</script>
+<script>(function(){
+  var S=document.createElement('style');
+  S.textContent='.rv{opacity:0;transform:translateY(22px);transition:opacity .55s ease,transform .55s ease}.rv.vi{opacity:1;transform:none}'+
+    '.product-card,.calc-card,.prod-card,.spec-card{transition:transform .2s ease,box-shadow .2s ease}'+
+    '.product-card:hover,.calc-card:hover,.prod-card:hover,.spec-card:hover{transform:translateY(-3px);box-shadow:0 8px 28px rgba(0,0,0,.11)}';
+  document.head.appendChild(S);
+  var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('vi');io.unobserve(x.target);}});},{threshold:.1});
+  document.querySelectorAll('.highlight-box,.warning-box,.info-box,.cta-box,.product-card,.calc-card,.prod-card,.toc,.stap,.article-cta,.bottom-cta,.affiliate-section,.pill-links,.disclaimer-box').forEach(function(el){el.classList.add('rv');io.observe(el);});
+})();</script>
+</body>
+</html>

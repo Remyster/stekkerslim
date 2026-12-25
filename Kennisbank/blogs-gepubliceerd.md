@@ -44,6 +44,7 @@ Let op: dit zijn artikel/blog-pagina's, niet de calculators of vaste pagina's (o
 | zigbee2mqtt-apparaten-offline.html | Zigbee2MQTT apparaten offline — storingsgids | 2026-10-08 ⚠ |
 | zonnestroom-automatiseren-home-assistant.html | Zonnestroom automatiseren met Home Assistant: zo werkt het | 2026-11-13 |
 | smartstuff-w1mc-review.html | Smartstuff W1MC review: P1-dongle met ESPHome getest in Home Assistant | 2026-12-16 |
+| dynamische-stroomprijzen-home-assistant.html | Dynamische stroomprijzen in Home Assistant (all-in prijs instellen) | 2026-12-25 |
 
 ⚠ Dit bestand staat op 8 oktober 2026 nog **niet** in de repo en nog niet in
 `sitemap.xml` of `blog.html`. De pagina is door de publicatiecheck gekomen, maar
