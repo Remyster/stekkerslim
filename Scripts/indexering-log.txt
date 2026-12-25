@@ -150,3 +150,14 @@
 2026-12-23 sluipverbruik-meten-oplossen
 2026-12-23 athom-esphome-stekker-review
 2026-12-23 slimmelezer-mini-review
+2026-12-25 dynamische-stroomprijzen-home-assistant
+2026-12-25 smarthome-uitleg
+2026-12-25 stroomprijs-record-juni-2026
+2026-12-25 tapo-p115-p410m-eindoordeel
+2026-12-25 tapo-p115-p410m-review
+2026-12-25 terugleverkosten
+2026-12-25 terugverdientijd-zonnepanelen-2026
+2026-12-25 thuisbatterij-energielabel-2026
+2026-12-25 vragen
+2026-12-25 wanneer-thuisbatterij-niet-slim
+2026-12-25 blog
