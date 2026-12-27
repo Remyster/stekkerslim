@@ -168,3 +168,14 @@ Shelly (sales.benelux@shelly.com, 6 okt), SMLIGHT (hello@smlight.tech, 6 okt), J
 - Vanaf 6 jan: Indevolt (16 dec). Vanaf 8 jan: Robbshop, SlimHuys. Homey en Tibber zonder reactie na 8 jan afsluiten.
 - HomeWizard: bevestiging en verzenddatum van de Plug-In Battery, follow-up niet vóór 13 jan.
 - GSC Links-check: eerste ronde van januari.
+
+### Aanvulling 27 dec, 20:28-20:30 (tweede sessie, na akkoord van Remy)
+Er liepen die avond twee /mailen-sessies naast elkaar. Deze regels gaan voor op de tabel en de reacties hierboven. Alle drie verstuurd vanaf info@stekkerslim.nl, gecontroleerd in Verzonden.
+
+| Partij | Kanaal | Soort | Status |
+|--------|--------|-------|--------|
+| Smartstuff (Martijn) | info@smart-stuff.nl, bestaande thread | Bedankje voor de Druppelteller, met testaanpak | **Verstuurd**, dus vóór ontvangst van het pakket. Watermetertype volgt nog; prijs en verkoopdatum zijn nog niet gevraagd |
+| iotdomotica.nl | info@iotdomotica.nl | Nieuw: W1MC-meetdata voor hun P1-meter-vergelijking | **Verstuurd per mail. Het ingevulde contactformulier NIET meer verzenden**, dat zou dubbel zijn. Follow-up vanaf 17 jan |
+| MijnThuisEnergie.nl (Jordi Pater, Peter Hedden) | info@mijnthuisenergie.nl | Nieuw: all-in stroomprijs in Home Assistant als aanvulling op hun artikel | Verstuurd, reactie afwachten. Follow-up vanaf 17 jan |
+
+Bekeken, niet gemaild: twoenter.nl (past goed, geen contactadres gevonden), smarthomeduurzaam.nl (test zelf niets), vergroenjeleven.nl (geen contactadres).
