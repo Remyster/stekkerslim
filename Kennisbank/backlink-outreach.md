@@ -145,3 +145,26 @@ Shelly (sales.benelux@shelly.com, 6 okt), SMLIGHT (hello@smlight.tech, 6 okt), J
 - **HomeWizard (Tamara Huber, t.huber@homewizard.com):** 18 dec 16:22 vervolgmail verstuurd vanaf info@ in de thread "StekkerSlim.nl samenwerking HomeWizard". Inhoud: 16 HomeWizard-bestellingen via Daisycon sinds 23 apr, waaronder op 25 nov een Plug-In Battery (omzet €1.094,95, commissie €46,65), plus 4 plug-in batterijen van andere merken (3 Indevolt via Awin, 1 Zendure); de gastbijdrage op homeassistanttips. Opnieuw gevraagd om de Plug-In Battery te testen, met terugsturen als optie. Status: **reactie afwachten** (follow-up niet vóór ~8 jan).
 - Smartstuff: bedankje voor de link verstuurd (18 dec 16:28, vanaf info@). Let op: in die thread staat nog een oud, onverstuurd concept van Remy van 2 dec ("Jazeker, mijn mail van ontvangst..."), dat bewust niet aangeraakt is.
 - Smartstuff (18 dec 16:39): Martijn noemde de nieuwe watersensor (ESPHome/HA, binnenkort, https://smart-stuff.nl/nieuwe-watersensor-in-test/). Geantwoord vanaf info@: past wel, want StekkerSlim gaat over alles wat je met meten en automatiseren kunt besparen, niet alleen energie. Interesse in een testexemplaar zodra die beschikbaar is. Status: **wacht op Martijn**.
+
+## /mailen-ronde 27 dec 2026
+
+### Reacties
+- **Smartstuff (Martijn), 23 dec:** stuurt een vroege versie van de Druppelteller (watermeter-sensor, ESPHome/HA, https://smart-stuff.nl/products/druppelteller/). Verzonden op 23 dec, op 27 dec nog niet binnen. Antwoord is goedgekeurd maar **wacht tot het pakket er is** (besluit Remy). Daarin ook: merk en type watermeter (openstaande vraag van Martijn van 18 dec), verwachte prijs en verkoopdatum.
+- Geen nieuwe reactie van HomeWizard (laatste mail van ons 23 dec), Indevolt, SlimHuys, Robbshop, Homey en Tibber.
+- Beide backlinks gecontroleerd en nog online: het gastartikel op homeassistanttips.nl en de W1MC-productpagina van Smartstuff.
+
+### Verstuurd
+| Partij | Kanaal | Soort | Status |
+|--------|--------|-------|--------|
+| Smarthomegids.nl | contactformulier | Enige follow-up (eerste mail 28 sept): W1MC-meetdata voor hun artikel "De beste P1 meter" | Verstuurd 27 dec, bevestiging "E-mail verzonden". Laatste follow-up; na ~17 jan zonder reactie afgesloten |
+| iotdomotica.nl (Mark Lanphen) | contactformulier (https://iotdomotica.nl/contact) | Nieuw: W1MC-meetdata voor hun P1-meter-vergelijking, waarin Smartstuff en SlimmeLezer ontbreken | **Nog niet verstuurd**: ingevuld op 27 dec, maar het formulier heeft een Cloudflare-controle, Remy moet zelf op Verzenden klikken |
+
+### Gecontroleerd, niet benaderd
+- The Smart Home Blog (hellosmarthome.nl): actief, maar gesponsord door Robbshop, dat op 18 dec is gemaild. Eerst dat antwoord afwachten. Alleen een contactformulier.
+- slimhuistech.nl: **afgevallen**, op de bekeken pagina's niets over Home Assistant of P1.
+- yeri.be en makiuto.github.io: **afgevallen**, geen contactadres gevonden en geen Nederlandse blogs.
+
+### Volgende follow-ups
+- Vanaf 6 jan: Indevolt (16 dec). Vanaf 8 jan: Robbshop, SlimHuys. Homey en Tibber zonder reactie na 8 jan afsluiten.
+- HomeWizard: bevestiging en verzenddatum van de Plug-In Battery, follow-up niet vóór 13 jan.
+- GSC Links-check: eerste ronde van januari.
