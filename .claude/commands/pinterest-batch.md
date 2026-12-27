@@ -1,8 +1,8 @@
 ---
-description: Wekelijkse batch van 4 Pinterest-pins (2 zelf getekend, 2 met Gemini-foto), na akkoord ingepland
+description: Wekelijkse batch van 4 Pinterest-pins met realistische Gemini-foto's, na akkoord ingepland
 ---
 
-Maak in één sessie **4 nieuwe Pinterest-pins** voor StekkerSlim.nl: **2 tekeningen** (door Claude) en **2 foto's** (Gemini). Besluit van Remy op 27-12-2026. Zo zien we ook welke soort meer klikken oplevert.
+Maak in één sessie **4 nieuwe Pinterest-pins** voor StekkerSlim.nl: allemaal met een **realistische Gemini-foto** en een grappige of herkenbare kop. Besluit van Remy op 27-12-2026, na de pin "Stook jij alleen voor de kat?": dit soort foto's trekt mensen aan.
 
 ## Stijl, voor alle vier
 - Licht en simpel, voor gewone mensen. Geen donkere achtergronden.
@@ -11,18 +11,20 @@ Maak in één sessie **4 nieuwe Pinterest-pins** voor StekkerSlim.nl: **2 tekeni
 - Getallen en claims alleen als ze op de pagina staan. Controleer dat in het bestand zelf.
 
 ## Stap 1: onderwerpen kiezen
-Open `Kennisbank/pinterest-pins.md`. Neem open rijen uit de wachtrij en vul aan tot 4. Een nieuwe variant van een pagina die goed klikt mag ook. Link nooit naar een doorverwijspagina (`grep -c 'http-equiv="refresh"' <bestand>`). Wissel af welk onderwerp een tekening en welk een foto krijgt, anders vergelijk je onderwerpen in plaats van stijlen.
+Open `Kennisbank/pinterest-pins.md`. Neem open rijen uit de wachtrij en vul aan tot 4. Een nieuwe variant van een pagina die goed klikt mag ook. Link nooit naar een doorverwijspagina (`grep -c 'http-equiv="refresh"' <bestand>`).
 
-## Stap 2: twee tekeningen
-Gebruik `Kennisbank/pinterest-sjabloon/maak.py` als basis: HTML met SVG, daarna een PNG via Chrome headless. Werk in de scratchpad, want `file_upload` accepteert alleen bestanden uit de scratchpad of de projectmap.
+Bedenk per pagina eerst het herkenbare moment uit het dagelijks leven, en zoek het haakje in het artikel zelf. Voorbeeld: "stookte door als ik op mijn werk zat" werd een slapende kat boven de radiator. Vier verschillende taferelen, dus niet vier keer een kat.
 
-## Stap 3: twee foto's
-1. Gemini (`gemini.google.com/app`), Deep Research-chip uit. Vraag een realistische, lichte foto, verticaal 2:3, met daglicht en een gewoon Nederlands huis, en met rustige ruimte bovenin voor de kop. **Vraag om een foto zonder tekst, cijfers of logo's.**
-2. Controleer het beeld op rare details, zoals verkeerde stopcontacten of vreemde handen.
-3. Remy downloadt de foto's; dat lukt niet betrouwbaar via de browserextensie. Laat Remy ze in een map zetten die deze sessie mag lezen.
-4. Claude zet kop, streep en onderbalk eroverheen met hetzelfde sjabloon.
+## Stap 2: foto's maken
+1. Gemini (`gemini.google.com/app`), Deep Research-chip uit. Eén prompt per foto, versturen met Enter, ongeveer 30 seconden wachten.
+2. Vraag een fotorealistische, lichte foto, verticaal 2:3: daglicht, gewoon bewoond Nederlands huis, 35mm, onderwerp in de onderste helft. **Zonder tekst, cijfers, logo's of watermerk.**
+3. Controleer het beeld op rare details, zoals verkeerde stopcontacten, poten of handen. Bij twijfel opnieuw.
+4. Download na akkoord van Remy: foto openen, menu rechtsboven, Downloaden. Komt als `Gemini_Generated_Image_*.jpeg` in Downloads. Werkte op 27-12-2026.
 
 Doe nooit alsof een Gemini-foto een eigen foto, eigen meting of echt getest product is. Heeft Remy een eigen foto die past, dan gaat die voor. De foto's in de technische regels van `CLAUDE.md` blijven beperkt tot hun eigen pagina's.
+
+## Stap 3: opmaken
+Gebruik `Kennisbank/pinterest-sjabloon/foto.py`: pastelvlak met kop bovenin, foto eronder, navy balk. Kop, onderregel, achtergrondkleur en uitsnede per pin aanpassen, daarna PNG via Chrome headless. Werk in de scratchpad, want `file_upload` accepteert alleen bestanden uit de scratchpad of de projectmap. `maak.py` (tekeningen) blijft bewaard als reserve.
 
 ## Stap 4: voorleggen
 Laat alle vier zien met titel, beschrijving, alt-tekst, link en datum. **Pas inplannen na akkoord van Remy.** Eén akkoord voor de hele batch is genoeg.
@@ -31,7 +33,7 @@ Laat alle vier zien met titel, beschrijving, alt-tekst, link en datum. **Pas inp
 Via `nl.pinterest.com/pin-builder/`, één pin per keer:
 - Afbeelding met `file_upload` op het bestandsveld.
 - Titel, beschrijving (2-4 zinnen), alt-tekst en volledige link. Board "Zonnepanelen & Besparen".
-- "Mark as AI-Modified" aan bij tekeningen en Gemini-foto's.
+- "Mark as AI-Modified" altijd aan.
 - "Publish at a later date", één pin per dag om 20:00.
 - "Later publiceren" en "Add alt text" reageren op een coördinaat-klik, niet betrouwbaar op een ref.
 - Lees titel, link, datum, tijd en AI-label met JS terug vóór de klik op Publish. Controleer daarna de lijst Scheduled Pins.
