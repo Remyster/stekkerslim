@@ -179,3 +179,18 @@ Er liepen die avond twee /mailen-sessies naast elkaar. Deze regels gaan voor op 
 | MijnThuisEnergie.nl (Jordi Pater, Peter Hedden) | info@mijnthuisenergie.nl | Nieuw: all-in stroomprijs in Home Assistant als aanvulling op hun artikel | Verstuurd, reactie afwachten. Follow-up vanaf 17 jan |
 
 Bekeken, niet gemaild: twoenter.nl (past goed, geen contactadres gevonden), smarthomeduurzaam.nl (test zelf niets), vergroenjeleven.nl (geen contactadres).
+
+## /mailen-ronde 28 dec 2026
+Mailteksten vooraf nagekeken door Checkie, daarna akkoord van Remy. Beide mails gecontroleerd in Verzonden: afzender info@stekkerslim.nl.
+
+| Partij | Kanaal | Soort | Status |
+|--------|--------|-------|--------|
+| Smartstuff (Martijn) | martijn@smart-stuff.nl, thread "Basic EMS" | Antwoord op de aankondiging van BEMS (lokaal energiesysteem op de Ultra-dongles, bèta). Gevraagd: presets voor plug-in batterijen, gedrag bij ontbrekende prijzen, en of de W1MC echt niet kan | **Verstuurd 28 dec 13:46**, reactie afwachten |
+| HomeWizard (Tamara) | t.buhling@homewizard.com, bestaande thread | Telefoonnummer doorgegeven en gevraagd of de Plug-In Battery in april kan komen (meer zon); januari blijft ook goed | **Verstuurd 28 dec 13:47**, reactie afwachten |
+| Huizebruin.nl (Wobbe) | contactformulier, onderwerp "Link delen" | Nieuw: linkverzoek voor de W1MC-review vanaf de pagina over de HomeWizard P1 Meter | **Nog niet verstuurd**: ingevuld op 28 dec, Remy moet zelf het Cloudflare-vinkje zetten en verzenden. Reserveadres op de contactpagina: info@huizebruin.nl. Follow-up 3 weken na verzending |
+
+- Smartstuff over de Druppelteller (27 dec): het is een pilotversie, de config kan nog wijzigen. Open: merk en type watermeter doorgeven zodra hij binnen is, plus vragen naar prijs en verkoopdatum.
+- W1MC-review aangevuld (ffe0710): ook de HomeWizard P1 Meter en SlimmeLezer Mini waren gratis. Voortaan in elke mail over de vergelijking noemen.
+- Geen nieuwe reactie van Indevolt, SlimHuys, Robbshop, Homey, Tibber, Smarthomegids, iotdomotica en MijnThuisEnergie.
+- twoenter.nl: actief en passend, maar opnieuw geen mailadres of formulier gevonden. Niet verder zoeken.
+- sandervankasteel.nl: **afgevallen**, Engelstalig en laatste post uit 2022.

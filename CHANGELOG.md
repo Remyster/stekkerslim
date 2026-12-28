@@ -8,6 +8,9 @@ staan in de git-log en de Kennisbank (o.a. `Kennisbank/qa-audit.md`).*
 
 ---
 
+### 28 december 2026 — W1MC-review: gratis ontvangen aangevuld
+In `smartstuff-w1mc-review.html` stond alleen dat de W1MC gratis was. Toegevoegd in de intro en de disclaimer: ook de HomeWizard P1 Meter en de SlimmeLezer Mini waren gratis ontvangen. `dateModified` en sitemap op 28-12. Gevonden door Checkie bij het nakijken van een linkverzoek. Live in ffe0710.
+
 ### 18 december 2026 — Link naar gastbijdrage HomeAssistantTips
 `smarthome-p1-meter.html`: in het blok "HomeWizard of SlimmeLezer Mini?" een gewone redactionele link toegevoegd naar Remy's gastartikel op homeassistanttips.nl (drie P1-lezers vergeleken). Frank Mazzone vroeg om een link terug, en Remy gaf akkoord. Bewust één contextuele link en geen footer- of sitebrede link, omdat wederzijdse sitebrede links op linkruil lijken. W1MC heet daar nu ook Wifi Adapter. dateModified en lastmod 2026-12-18.
 
