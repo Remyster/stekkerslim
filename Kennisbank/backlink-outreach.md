@@ -187,7 +187,7 @@ Mailteksten vooraf nagekeken door Checkie, daarna akkoord van Remy. Beide mails 
 |--------|--------|-------|--------|
 | Smartstuff (Martijn) | martijn@smart-stuff.nl, thread "Basic EMS" | Antwoord op de aankondiging van BEMS (lokaal energiesysteem op de Ultra-dongles, bèta). Gevraagd: presets voor plug-in batterijen, gedrag bij ontbrekende prijzen, en of de W1MC echt niet kan | **Verstuurd 28 dec 13:46**, reactie afwachten |
 | HomeWizard (Tamara) | t.buhling@homewizard.com, bestaande thread | Telefoonnummer doorgegeven en gevraagd of de Plug-In Battery in april kan komen (meer zon); januari blijft ook goed | **Verstuurd 28 dec 13:47**, reactie afwachten |
-| Huizebruin.nl (Wobbe) | contactformulier, onderwerp "Link delen" | Nieuw: linkverzoek voor de W1MC-review vanaf de pagina over de HomeWizard P1 Meter | **Nog niet verstuurd**: ingevuld op 28 dec, Remy moet zelf het Cloudflare-vinkje zetten en verzenden. Reserveadres op de contactpagina: info@huizebruin.nl. Follow-up 3 weken na verzending |
+| Huizebruin.nl (Wobbe) | contactformulier, onderwerp "Link delen" | Nieuw: linkverzoek voor de W1MC-review vanaf de pagina over de HomeWizard P1 Meter | **Verstuurd 28 dec**, bevestiging "het is verzonden". Reserveadres op de contactpagina: info@huizebruin.nl. Follow-up vanaf 18 jan |
 
 - Smartstuff over de Druppelteller (27 dec): het is een pilotversie, de config kan nog wijzigen. Open: merk en type watermeter doorgeven zodra hij binnen is, plus vragen naar prijs en verkoopdatum.
 - W1MC-review aangevuld (ffe0710): ook de HomeWizard P1 Meter en SlimmeLezer Mini waren gratis. Voortaan in elke mail over de vergelijking noemen.
