@@ -31,8 +31,8 @@ Independer, Eneco, Milieucentraal.
 - **Awin-ID: 110350** (nieuwe advertiser binnen bestaand Awin-account 2816288) — sinds 3 augustus 2026 actief, eerste echte affiliate-links voor Indevolt.
 - Linkpatroon: `https://www.awin1.com/cread.php?awinmid=110350&awinaffid=2816288&ued=[URL-encoded productpagina]`
 - **SolidFlex 2000 ECO** — let op: heette eerder op de site abusievelijk "PowerFlex 2000", dat is gecorrigeerd. Voorheen niet-affiliate via thuisbatterij.nl/tidd.ly — die links zijn overal vervangen.
-- **SolidFlex 3000 AC** — reviewproduct (zie blogs-in-progress.md), contact Jasmine (partnership@indevolt.com), contract getekend als particulier. CTA-link staat inmiddels in de review-blog en in thuisbatterij-top5-2026.html.
-- Contact/reviewafspraak blijft ongewijzigd: Jasmine, partnership@indevolt.com.
+- **SolidFlex 3000 AC** — reviewproduct (zie blogs-in-progress.md). CTA-link staat inmiddels in de review-blog en in thuisbatterij-top5-2026.html.
+- Contactgegevens en afspraken staan in de vault, niet in deze openbare repo.
 
 ## Reviewpartnerships (geen standaard affiliate-link)
 - **Marstek** — Venus E Mini, contact Vivi, vroege gesprekken.
