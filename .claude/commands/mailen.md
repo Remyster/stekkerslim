@@ -4,7 +4,7 @@ description: Wekelijkse linkbuilding-ronde — reacties checken, follow-ups en 2
 
 Wekelijkse outreach-ronde voor backlinks (woensdag, of wanneer Remy `/mailen` typt). Doel: een paar echte links van Nederlandse smarthome-, Home Assistant- en P1-sites en van merken die we gereviewd hebben, zodat Google de site serieuzer neemt en de niet-geïndexeerde pagina's alsnog oppakt. Puur linkverzoeken en reviewcontact, geen betaalde links.
 
-**Bron van waarheid: `Kennisbank/backlink-outreach.md`.** Lees dat bestand eerst helemaal: wie is wanneer gemaild, wie heeft gereageerd, wie is afgevallen en waarom. Nooit iemand mailen die daar al als "afgevallen" of "niet meer benaderen" staat.
+**Bron van waarheid: `D:\Mijn Drive\Remy-Vault\Projecten\StekkerSlim-bestanden\backlink-outreach.md`** (privé, in de vault). Deze repo is openbaar: zet het logboek, mailadressen, afspraken of verkoopaantallen nooit in de repo of in een commitbericht. Lees dat bestand eerst helemaal: wie is wanneer gemaild, wie heeft gereageerd, wie is afgevallen en waarom. Nooit iemand mailen die daar al als "afgevallen" of "niet meer benaderen" staat.
 
 ## Harde regels
 
@@ -45,7 +45,7 @@ Kort, persoonlijk en in het Nederlands (Engels bij buitenlandse merken). Noem wa
 Volgens regel 1, via de browser vanaf info@stekkerslim.nl. Antwoorden en follow-ups in de bestaande thread. Na versturen in de map Verzonden controleren dat afzender info@stekkerslim.nl is.
 
 ### 6. Loggen
-Werk `Kennisbank/backlink-outreach.md` bij: per partij datum, adres, wat gevraagd is, status. Ook de afvallers met reden. Commit daarna alleen dat bestand (expliciet pad, nooit `git add -A`) en push.
+Werk `backlink-outreach.md` in de vault bij (pad bovenaan): per partij datum, adres, wat gevraagd is, status. Ook de afvallers met reden. Niet committen en niet pushen: het logboek hoort niet in de openbare repo.
 
 ### 7. Maandelijks (eerste ronde van de maand)
 Search Console → Links → "Externe links, meest gelinkte sites": nieuwe linkende domeinen noteren in `backlink-outreach.md`. Komt er een link binnen van iemand die we gemaild hebben, zet de status op "gelinkt" met de URL van de linkende pagina.
