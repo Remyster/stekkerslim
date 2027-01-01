@@ -8,6 +8,9 @@ staan in de git-log en de Kennisbank (o.a. `Kennisbank/qa-audit.md`).*
 
 ---
 
+### 1 januari 2027 — Test met paginacode in één winkellink
+`thuisbatterij-top5-2026.html`: de Zendure-link heeft nu `ws=top5`. Zo laat Daisycon per pagina zien waar klikken en verkopen vandaan komen. Alleen deze ene link als test; de andere links volgen pas als de code in Daisycon verschijnt.
+
 ### 28 december 2026 — W1MC-review: gratis ontvangen aangevuld
 In `smartstuff-w1mc-review.html` stond alleen dat de W1MC gratis was. Toegevoegd in de intro en de disclaimer: ook de HomeWizard P1 Meter en de SlimmeLezer Mini waren gratis ontvangen. `dateModified` en sitemap op 28-12. Gevonden door Checkie bij het nakijken van een linkverzoek. Live in ffe0710.
 
