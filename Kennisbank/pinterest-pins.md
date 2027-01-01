@@ -50,6 +50,11 @@ Elke keer dat een commando draait, pakt Claude het bovenste item met status "ope
 | 38 | Sluipverbruik (nieuwe lichte variant) | `https://stekkerslim.nl/sluipverbruik-meten-oplossen.html` | Zonnepanelen & Besparen | ingepland 2026-12-30 20:00 | |
 | 39 | Zonnestroom zelf gebruiken (nieuwe lichte variant) | `https://stekkerslim.nl/zonnestroom-zelf-gebruiken-zonder-thuisbatterij.html` | Zonnepanelen & Besparen | ingepland 2026-12-31 20:00 | |
 | 40 | Slimme thermostaat ("Stook jij alleen voor de kat?", Gemini-foto) | `https://stekkerslim.nl/slimme-thermostaat-installeren.html` | Zonnepanelen & Besparen | ingepland 2027-01-01 20:00 | |
+| 41 | Zendure €849 ("Laatste oliebol. Volle batterij."), Gemini-foto | `https://stekkerslim.nl/thuisbatterij-top5-2026.html` | Zonnepanelen & Besparen | ingepland 2027-01-02 20:00 | |
+| 42 | Top 5 ("Bewaar de zon voor vanavond"), Gemini-foto | `https://stekkerslim.nl/thuisbatterij-top5-2026.html` | Zonnepanelen & Besparen | ingepland 2027-01-03 20:00 | |
+| 43 | HomeWizard ("Gereedschap? Niet nodig"), Gemini-foto | `https://stekkerslim.nl/thuisbatterij-top5-2026.html` | Zonnepanelen & Besparen | ingepland 2027-01-04 20:00 | |
+| 44 | Top 5 ("Verhuizen? Hij gaat mee"), Gemini-foto | `https://stekkerslim.nl/thuisbatterij-top5-2026.html` | Zonnepanelen & Besparen | ingepland 2027-01-05 20:00 | |
+| 45 | HomeWizard ("Kabelspaghetti? Welnee."), Gemini-foto | `https://stekkerslim.nl/thuisbatterij-top5-2026.html` | Zonnepanelen & Besparen | ingepland 2027-01-06 20:00 | |
 
 ¹ Remy bevestigde op 8 okt 2026 dat deze pins inmiddels live staan. De exacte
 publicatiedatum is niet vastgelegd; hier staat de datum waarop de pin gemaakt is
