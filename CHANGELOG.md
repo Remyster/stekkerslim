@@ -8,6 +8,9 @@ staan in de git-log en de Kennisbank (o.a. `Kennisbank/qa-audit.md`).*
 
 ---
 
+### 1 januari 2027 — Top 5-pagina: saldering is gestopt, extra meter bij HomeWizard
+`thuisbatterij-top5-2026.html`: aftelteller weg en alle teksten die nog "saldering stopt" zeiden bijgewerkt (ook meta, og en FAQ-schema). Terugleververgoeding gelijkgetrokken met `saldering-2027.html` (€0,05–€0,075 bruto). Bij de HomeWizard Plug-In Battery staat nu dat er ook een P1 Meter of kWh Meter nodig is; "stekker erin, app openen, klaar" was te mooi. Gevonden door Checkie. `dateModified` en sitemap op 2027-01-01.
+
 ### 1 januari 2027 — Test met paginacode in één winkellink
 `thuisbatterij-top5-2026.html`: de Zendure-link heeft nu `ws=top5`. Zo laat Daisycon per pagina zien waar klikken en verkopen vandaan komen. Alleen deze ene link als test; de andere links volgen pas als de code in Daisycon verschijnt.
 
