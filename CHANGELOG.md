@@ -8,6 +8,9 @@ staan in de git-log en de Kennisbank (o.a. `Kennisbank/qa-audit.md`).*
 
 ---
 
+### 1 januari 2027 — Dode links gerepareerd, contactgegevens uit de repo
+Drie links die niets deden (#218): "Veelgestelde vragen" en "Blog" in de footer van `index.html`, en "Bereken jouw situatie" op `thuisbatterij-energielabel-2026.html`. Ook de sprong naar Contact op `over-ons.html` en het kruimelpad op `smarthome-p1-meter.html`. Contact- en afspraakgegevens staan voortaan alleen in de vault (#88).
+
 ### 1 januari 2027 — Laatste salderingszinnen, eigen batterijverhaal en telefoonweergave
 Losse zinnen die nog deden alsof saldering moest stoppen zijn bijgewerkt op 16 pagina's, met `dateModified` en sitemap (#205). Ook "na 2027" is "vanaf 2027" geworden waar dat hoort (#216). Zoekresultaat "Saldering stopt 2027" heet nu overal "Saldering gestopt in 2027". `dynamisch-contract.html` noemt nu ook €0,05–€0,075 (#206). Op `saldering-2027.html` en `loont-plug-in-thuisbatterij-2026.html` staat nu hetzelfde: de Indevolt is in gebruik, en er is geen dynamisch contract (#207, #215). Tabellen schuiven op telefoonbreedte binnen hun eigen vak en drie kaartenblokken breken af, zodat pagina's niet meer zijwaarts schuiven (#208). Oud reservebestand van de projectinstructies verwijderd (#210).
 

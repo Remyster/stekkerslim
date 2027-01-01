@@ -150,8 +150,8 @@ Pricewise stond als "goedgekeurd" maar was nooit aangemeld, Essent Laadpassen st
 Controleer affiliate-status in Daisycon zelf voordat je hem hier overneemt.
 
 ### Review partnerships
-- **Indevolt SolidFlex 3000 AC** — product + P1 meter ontvangen, review live op `indevolt-solidflex-3000-review.html`. Affiliate live (Awin 110350) met kortingscode STEKKERSLIM5 (−5%), toegevoegd aan calculator-thuisbatterij.html (12 augustus 2026). Contract getekend als particulier (geen BTW/KvK).
-- **Marstek Venus E Mini** — vroege partnershipgesprekken, contact Vivi. Nog geen content-commitment.
+- **Indevolt SolidFlex 3000 AC** — product + P1 meter ontvangen, review live op `indevolt-solidflex-3000-review.html`. Affiliate live (Awin 110350) met kortingscode STEKKERSLIM5 (−5%), toegevoegd aan calculator-thuisbatterij.html (12 augustus 2026).
+- **Marstek Venus E Mini** — vroege partnershipgesprekken, nog geen content-commitment. Contactgegevens staan in de vault.
 
 ### Affiliate — AFGEWEZEN
 Independer, Eneco, Milieucentraal

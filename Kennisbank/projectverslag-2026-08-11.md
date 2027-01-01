@@ -41,7 +41,7 @@ Dit is de bijgewerkte versie van het verslag van StekkerSlim Bouwer. Een aantal 
   - Offline/lokale controle (wifi uit)
   - AI-modus: meerdere dagen data (nu: 0% verbetering gedocumenteerd)
   - HomeWizard P1 dual-meter test (hardware is aangeschaft)
-  - Jasmine's verzoek: nadruk op communicatiestabiliteit (wifi, Bluetooth, RJ45, LoRa incl. P1 LoRa)
+  - Verzoek van de fabrikant: nadruk op communicatiestabiliteit (wifi, Bluetooth, RJ45, LoRa incl. P1 LoRa)
 
 ### 🟡 SEO / stabiliteit
 - **Stabiliteitsperiode loopt door tot eind augustus 2026** — geen sitewide/bulk-wijzigingen tot dan, ook geen routinematige mechanische fixes over veel bestanden tegelijk.
@@ -51,7 +51,7 @@ Dit is de bijgewerkte versie van het verslag van StekkerSlim Bouwer. Een aantal 
 
 ### 🟢 Kan wachten
 - **Blog 3 Indevolt** — requirements nog TBD.
-- **Marstek Venus E Mini review** (contact Vivi) — vroege gesprekken, geen commitment.
+- **Marstek Venus E Mini review** — vroege gesprekken, geen commitment.
 - **Tado affiliate** (Awin 86413) — nog steeds pending.
 - **HomeWizard affiliate status** — onbevestigd, niet gebruiken tot geverifieerd.
 - **Externe backlinks** — structureel gat, nog geen strategie.

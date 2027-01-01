@@ -35,7 +35,7 @@ Independer, Eneco, Milieucentraal.
 - Contactgegevens en afspraken staan in de vault, niet in deze openbare repo.
 
 ## Reviewpartnerships (geen standaard affiliate-link)
-- **Marstek** — Venus E Mini, contact Vivi, vroege gesprekken.
+- **Marstek** — Venus E Mini, vroege gesprekken.
 
 ## Linkpatroon
 Affiliate link:

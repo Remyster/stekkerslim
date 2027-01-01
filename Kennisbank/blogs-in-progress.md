@@ -20,7 +20,7 @@ Regel: elke AI werkt met actuele info uit deze kennisbank (zie `INDEX.md`), nooi
 
 ## Op dit moment open
 - **Indevolt SolidFlex 3000 AC hands-on review** — 3-delige reeks. Deel 1 (unboxing/eerste indruk, `indevolt-solidflex-3000-review.html`) live sinds begin augustus 2026. Deel 2 (app grondig getest, `indevolt-solidflex-3000-app-review.html`) live gezet 26 augustus 2026 na akkoord van Remy. Deel 3 (langetermijnoordeel op basis van echte meetgegevens) nog niet geschreven.
-- **Marstek Venus E Mini** — vroege partnershipgesprekken, contact Vivi. Nog geen content-commitment.
+- **Marstek Venus E Mini** — vroege partnershipgesprekken. Nog geen content-commitment.
 
 ## Geparkeerd / nog te beslissen
 - Laadpaal-calculator: EV/PHEV-optie toevoegen — geparkeerd, geen actieve datum.
