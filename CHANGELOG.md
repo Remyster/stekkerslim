@@ -8,6 +8,9 @@ staan in de git-log en de Kennisbank (o.a. `Kennisbank/qa-audit.md`).*
 
 ---
 
+### 1 januari 2027 — Laatste salderingszinnen, eigen batterijverhaal en telefoonweergave
+Losse zinnen die nog deden alsof saldering moest stoppen zijn bijgewerkt op 16 pagina's, met `dateModified` en sitemap (#205). Ook "na 2027" is "vanaf 2027" geworden waar dat hoort (#216). Zoekresultaat "Saldering stopt 2027" heet nu overal "Saldering gestopt in 2027". `dynamisch-contract.html` noemt nu ook €0,05–€0,075 (#206). Op `saldering-2027.html` en `loont-plug-in-thuisbatterij-2026.html` staat nu hetzelfde: de Indevolt is in gebruik, en er is geen dynamisch contract (#207, #215). Tabellen schuiven op telefoonbreedte binnen hun eigen vak en drie kaartenblokken breken af, zodat pagina's niet meer zijwaarts schuiven (#208). Oud reservebestand van de projectinstructies verwijderd (#210).
+
 ### 1 januari 2027 — Cookiemelding met Weigeren en Accepteren op alle pagina's
 Nieuw gedeeld script `cookies.js` vervangt het losse GA4-blok op 57 pagina's. Google Analytics laadt pas na Accepteren; Weigeren wist de `_ga`-cookies. Keuze aanpassen kan via "Cookiekeuze" in de footer en op `privacy.html`. De oude melding op `index.html` is weg. Let op bij cijfers: GA4 telt vanaf nu alleen bezoekers die accepteren, dus lager dan in 2026.
 

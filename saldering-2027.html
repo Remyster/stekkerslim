@@ -42,7 +42,7 @@
     .comparison-table td{padding:10px 14px;border-bottom:1px solid var(--grijs-licht)}
     .comparison-table tr:last-child td{border-bottom:none}
     .good{color:var(--groen);font-weight:700}.bad{color:#EF4444;font-weight:700}
-    .scenario-cards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin:24px 0}
+    .scenario-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin:24px 0}
     .scenario-card{border-radius:14px;padding:20px}
     .scenario-card.voor{background:rgba(0,209,122,0.08);border:1px solid rgba(0,209,122,0.25)}
     .scenario-card.na{background:rgba(239,68,68,0.06);border:1px solid rgba(239,68,68,0.2)}
@@ -203,6 +203,7 @@
     ]
   }
   </script>
+  <style>@media(max-width:640px){table{display:block;max-width:100%;overflow-x:auto}}</style>
 </head>
 <body>
 <nav>
@@ -444,7 +445,7 @@
   <p>Gebruik onze <a href="calculator-zonnepanelen.html" style="color:var(--groen);font-weight:600">zonnepanelen calculator</a> en laat hem op "Vanaf 2027" staan voor een realistisch beeld van jouw specifieke situatie.</p>
 
   <div class="highlight-box">
-    <strong>Mijn eigen situatie:</strong> Ik heb zonnepanelen op een huurhuis. Sinds 2027 is terugleveren voor mij bijna waardeloos. Mijn plan: wasmachine en vaatwasser automatisch overdag laten draaien via Home Assistant, en sparen voor een thuisbatterij.
+    <strong>Mijn eigen situatie:</strong> Ik heb zonnepanelen op een huurhuis. Sinds 2027 is terugleveren voor mij bijna waardeloos. Daarom laat ik de wasmachine en vaatwasser zo veel mogelijk draaien als de zon schijnt, met hulp van Home Assistant. Wat er dan nog over is, gaat in mijn thuisbatterij: de <a href="indevolt-solidflex-3000-review.html">Indevolt SolidFlex 3000 AC</a>, die ik kreeg via een reviewsamenwerking.
   </div>
 
   <h2 id="acties">Samenvatting: concrete acties</h2>
