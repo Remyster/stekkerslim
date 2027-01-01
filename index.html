@@ -1,14 +1,8 @@
 <!DOCTYPE html>
 <html lang="nl">
 <head>
-  <!-- Google Analytics 4 — vervang G-RKF36BF7DB met jouw eigen Measurement ID via analytics.google.com -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-RKF36BF7DB"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-RKF36BF7DB');
-  </script>
+  <!-- Cookiekeuze + Google Analytics (laadt pas na toestemming) -->
+  <script src="cookies.js"></script>
   <meta charset="UTF-8" />
   <link rel="canonical" href="https://stekkerslim.nl/" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -1007,24 +1001,6 @@
     </p>
   </div>
 </footer>
-
-<!-- COOKIE BANNER -->
-<div id="cookieBanner" style="display:none;position:fixed;bottom:0;left:0;right:0;background:var(--navy);color:rgba(255,255,255,0.85);padding:16px 24px;z-index:9999;border-top:3px solid var(--groen)">
-  <div style="max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
-    <p style="margin:0;font-size:0.85rem;line-height:1.5">🍪 We meten bezoek met Google Analytics, dat cookies plaatst. Klik je op een winkellink, dan kan de partner ook cookies plaatsen. <a href="privacy.html" style="color:var(--groen);text-decoration:underline">Meer info</a></p>
-    <button onclick="acceptCookies()" style="background:var(--groen);color:var(--navy);border:none;padding:10px 24px;border-radius:8px;font-weight:700;cursor:pointer;font-size:0.88rem;white-space:nowrap">Begrepen ✓</button>
-  </div>
-</div>
-
-<script>
-function acceptCookies(){
-  localStorage.setItem('cookies_accepted','1');
-  document.getElementById('cookieBanner').style.display='none';
-}
-if(!localStorage.getItem('cookies_accepted')){
-  document.getElementById('cookieBanner').style.display='block';
-}
-</script>
 
 <script>
 function toggleFaq(btn){

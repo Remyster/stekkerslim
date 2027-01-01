@@ -8,8 +8,11 @@ staan in de git-log en de Kennisbank (o.a. `Kennisbank/qa-audit.md`).*
 
 ---
 
+### 1 januari 2027 — Cookiemelding met Weigeren en Accepteren op alle pagina's
+Nieuw gedeeld script `cookies.js` vervangt het losse GA4-blok op 57 pagina's. Google Analytics laadt pas na Accepteren; Weigeren wist de `_ga`-cookies. Keuze aanpassen kan via "Cookiekeuze" in de footer en op `privacy.html`. De oude melding op `index.html` is weg. Let op bij cijfers: GA4 telt vanaf nu alleen bezoekers die accepteren, dus lager dan in 2026.
+
 ### 1 januari 2027 — Poll weg, cookietekst eerlijk, zonnepanelen-calculator zonder saldering
-Poll op `index.html` verwijderd: die begon met vaste cijfers, terwijl eronder stond dat het stemmen van bezoekers waren. Cookiemelding (alleen op `index.html`) en `privacy.html` noemen nu Google Analytics en affiliate-cookies; "geen tracking" en "door gebruik ga je akkoord" zijn weg. `calculator-zonnepanelen.html` rekent standaard vanaf 2027 (zonder saldering); de oude situatie staat achter de knop "Tot 2027". Nog open: of Google Analytics vooraf toestemming nodig heeft.
+Poll op `index.html` verwijderd: die begon met vaste cijfers, terwijl eronder stond dat het stemmen van bezoekers waren. Cookiemelding (alleen op `index.html`) en `privacy.html` noemen nu Google Analytics en affiliate-cookies; "geen tracking" en "door gebruik ga je akkoord" zijn weg. `calculator-zonnepanelen.html` rekent standaard vanaf 2027 (zonder saldering); de oude situatie staat achter de knop "Tot 2027". Google Analytics vraagt nu vooraf toestemming, zie de entry over de cookiemelding.
 
 ### 1 januari 2027 — Saldering is gestopt: twaalf pagina's bijgewerkt
 Aftellers en "nog ~5 maanden"-teksten vervangen door "saldering is gestopt" op index, blog, calculator-thuisbatterij, calculator-energiekosten, saldering-2027, smarthome-p1-meter, beste-slimme-stekker-2026, dynamisch-contract, dynamisch-contract-zonnepanelen-thuisbatterij, energiecontract-vergelijken-2026, loont-plug-in-thuisbatterij-2026 en plug-in-batterij-laden. Oorzaak: het script dat de maanden bijwerkte stopte onder één maand, waardoor de vaste tekst bleef staan; dat script en de dagentellers zijn weg. Ook meta, schema en FAQ. In `loont-plug-in` is "nu kopen of wachten" herschreven en een niet onderbouwde besparing van "honderden euro's" weggehaald. Terugleververgoeding gelijkgetrokken met `saldering-2027.html`. `dateModified` en sitemap op 2027-01-01. Gevonden door Checkie (#196).

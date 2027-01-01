@@ -14,7 +14,7 @@ Eigenaar: Remy Egberts | Email: info@stekkerslim.nl | GitHub: Remyster/stekkersl
 --accent: #FFD23F
 ```
 Fonts: `Outfit` (headings) + `DM Sans` (body) via Google Fonts.
-GA4: `G-RKF36BF7DB` — staat in alle HTML bestanden.
+GA4: `G-RKF36BF7DB` — loopt via `cookies.js` (laadt pas na toestemming). Zet op elke pagina `<script src="cookies.js"></script>` in de head, nooit het losse Google-blok.
 
 ---
 
@@ -282,7 +282,7 @@ wordt bij elke sessie in zijn geheel ingeladen.
 - [ ] `<h1>` bevat het exacte zoekwoord
 - [ ] Minimaal 500 woorden content
 - [ ] Minimaal 1 affiliate link of CTA
-- [ ] GA4 snippet aanwezig (`G-RKF36BF7DB`)
+- [ ] `<script src="cookies.js"></script>` in de head (cookiekeuze + GA4), geen los Google-blok
 
 ### Na publicatie
 - [ ] Pagina toegevoegd aan `sitemap.xml`
